@@ -447,7 +447,7 @@ a.en:hover{border-color:var(--c-accent);background:#0f3060}.en.me{border:2px sol
 <section><p>ฟักดิจิมอนครบตามรายชื่อแล้วเปิดบัฟ Deck ได้ ใช้ได้ทีละ 1 Deck เท่านั้น</p><div class="bar"><p class="count" id="kn" aria-live="polite"></p></div><div class="ac"></div><div id="kr"></div></section></div></div>
 <div id="tl"><div class="lst"><form class="fp pn" id="tf" role="search" aria-label="ค้นหาและกรองฉายา"><label>ฉายา วิธีได้ หรือดิจิมอน<input id="tq" type="search" autocomplete="off" placeholder="เช่น Challenger"></label>
 <button type="button" class="ft2" aria-expanded="false">ตัวกรอง</button><div class="fx"><fieldset><legend>หมวด</legend><div class="ch c2" data-s="tc"></div></fieldset><select id="tc" hidden><option value="">ทั้งหมด</option><option value="ผจญภัย">ผจญภัย</option><option value="ดิจิมอน">ดิจิมอน</option><option value="อีเวนต์">อีเวนต์</option><option value="12 ขุนพล">12 ขุนพล</option><option value="ทั่วไป">ทั่วไป</option></select><label>บัฟ (มากไปน้อย)<select id="ts"></select></label><button type="button" class="fr">ล้างตัวกรอง</button></div></form>
-<section><p>ฉายาบางอันให้บัฟกับดิจิมอน เลือกดูตามค่าที่อยากได้ แล้วดูว่าต้องทำอะไรถึงจะได้</p><div class="bar"><p class="count" id="tn" aria-live="polite"></p></div><div class="ac"></div><div id="tr"></div><div class="note gap"><p>ฉายาอีเวนต์มักได้เฉพาะช่วงที่จัดอีเวนต์ วิกิไม่ได้บอกว่าอันไหนยังได้อยู่</p></div><p class="note gap">หน้านี้ในวิกิแก้ล่าสุด 2026-06-13 · <a href="https://wiki.digitalmasters.world/wiki/index.php/Titles">เปิดหน้าในวิกิ</a></p></section></div></div>
+<section><p>ฉายาบางอันให้บัฟกับดิจิมอน เลือกดูตามค่าที่อยากได้ แล้วดูว่าต้องทำอะไรถึงจะได้</p><div class="bar"><p class="count" id="tn" aria-live="polite"></p></div><div class="ac"></div><div id="tr"></div><div class="note gap"><p>ฉายาอีเวนต์มักได้เฉพาะช่วงที่จัดอีเวนต์ วิกิไม่ได้บอกว่าอันไหนยังได้อยู่</p></div><p class="note gap">หน้านี้ในวิกิแก้ล่าสุด 13 มิ.ย. 2569 · <a href="https://wiki.digitalmasters.world/wiki/index.php/Titles">เปิดหน้าในวิกิ</a></p></section></div></div>
 <div id="il"><nav class="qk" id="iqk" aria-label="หมวดพิเศษของไอเทม"></nav>
 <div class="lst"><form class="fp pn" id="itf" role="search" aria-label="ค้นหาและกรองไอเทม"><label>ชื่อไอเทม<input id="iq" type="search" autocomplete="off" placeholder="เช่น Spiral"></label>
 <button type="button" class="ft2" id="itt" aria-expanded="false" aria-controls="itx">ตัวกรอง</button>
@@ -524,6 +524,7 @@ cmds.forEach((c,i)=>$('cp'+i).addEventListener('click',async e=>{const b=e.curre
 <script src="skill-data.js"></script>
 <script src="title-data.js"></script>
 <script>
+const thd=s=>s.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,o,x)=>+x+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][o-1]+' '+(+y+543));
 {
 const $=i=>document.getElementById(i),E=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['HP','DS','AT','AS','CT','HT','DE','EV'],TH=['พลังชีวิต (HP)','พลังสกิล (DS)','โจมตี (AT)','ความเร็วตี (AS)','คริติคอล (CT)','แม่นยำ (HT)','ป้องกัน (DE)','หลบ (EV)'];
@@ -630,7 +631,7 @@ const detail=d=>{
 <section class="pn">${hx('<path d="M4 5h16v14H4zM8 10h8M8 14h5"/>','ข้อมูลทั่วไป')}<dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></section>
 <section class="pn w">${hx('<path d="M4 6h5v5H4zM15 3h5v5h-5zM15 14h5v5h-5zM9 8h3v-2h3M12 8v8h3"/>','สายพัฒนา')}${evo(d)}</section>
 <section class="pn w">${hx('<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>','สกิล')}${sk}</section>
-<p class="note w"><span data-credit="${d.id}">${credit(d)}</span> · หน้านี้ในวิกิแก้ล่าสุด ${d.u.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,o,x)=>+x+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][o-1]+' '+(+y+543))} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(d.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a></p>`;
+<p class="note w"><span data-credit="${d.id}">${credit(d)}</span> · หน้านี้ในวิกิแก้ล่าสุด ${thd(d.u)} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(d.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a></p>`;
   wo2.disconnect();if($('ev'))wo2.observe($('ev'));
 };
 let was='';
@@ -710,7 +711,7 @@ const dg=()=>{const q=$('gq').value.trim().toLowerCase(),g=$('gg').value,l=G.fil
 const T=(h,r)=>`<table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>'<tr>'+c.map((v,i)=>`<td data-l="${h[i]}">${v||'–'}</td>`).join('')+'</tr>').join('')}</tbody></table>`;
 const ul=a=>`<ul class="pl">${a.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
 const back=(h,o,t)=>`<p><a href="#${h}">← ${t}</a></p><h2 tabindex="-1" id="wt">${E(o.n)}</h2>`;
-const src=o=>`<p class="note gap">${o.u?`หน้านี้ในวิกิแก้ล่าสุด ${o.u} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(o.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a>`:'วิกิยังไม่มีเนื้อหาหน้านี้'}</p>`;
+const src=o=>`<p class="note gap">${o.u?`หน้านี้ในวิกิแก้ล่าสุด ${thd(o.u)} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(o.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a>`:'วิกิยังไม่มีเนื้อหาหน้านี้'}</p>`;
 const at=(a,e)=>E([a,e].filter(Boolean).join(' · '));
 const norm=s=>sl(s).replace(/^versandi/,'verdandi');
 const mapOf=s=>mm.get(norm(s));
@@ -769,7 +770,7 @@ const dq=()=>{const q=$('qq').value.trim().toLowerCase(),t=$('qt').value,l=QL.fi
 const tgt=t=>{const m=t[1].match(/^(.*?) <(.*)>$/),n=m?m[1]:t[1];return (t[0]==='เก็บ'?'เก็บ '+ii(n):mi(n))+lk(n)+(m?` <span class="note">(${E(m[2])})</span>`:'')+(t[2]?` <span class="note">${t[2]}</span>`:'')};
 const SIDE={Koromon:'สาย Koromon',Tsunomon:'สาย Tsunomon',Advanced:'ด่าน Advanced และ Expert'};
 const qhead=(t,k,col,desc,art)=>ihead(t,k,col,[],desc,['quests','เควสต์','เควสต์ทั้งหมด'],art);
-const qsrc=(p,u)=>`<p class="note gap">หน้านี้ในวิกิแก้ล่าสุด ${u} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${p}">เปิดหน้าในวิกิ</a></p>`;
+const qsrc=(p,u)=>`<p class="note gap">หน้านี้ในวิกิแก้ล่าสุด ${thd(u)} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${p}">เปิดหน้าในวิกิ</a></p>`;
 const QV={
 challenge:()=>qhead('Novice Challenge','star','#ffc629',`สายเควสต์ที่พาเล่นตั้งแต่ต้นเกมจนถึงท้ายเกม รับที่ DMW Village จาก Koromon หรือ Tsunomon <b>เลือกได้สายเดียวและทำซ้ำไม่ได้</b>`,'p:maps-dmw-village')+`<p class="lk w">${Object.keys(SIDE).map(s=>`<button type="button" class="jump" data-s="${s}">${SIDE[s]}</button>`).join('')}</p>
 `+pan('รางวัลเมื่อจบสาย WarGreymon หรือ MetalGarurumon','box',`<p>10× Challenge Coin, 1× SSS Selection Ticket, 4× Skill DigiCode Exchange Ticket, 150× Yardie's Fried Chicken, ฉายา The Challenger และ SSS+ Selection Ticket [Novice]</p>`)+pan('แลก Challenge Coin','npc',`<p>เอา Challenge Coin และตั๋วแลกไปแลกชุดและเครื่องประดับกับ Taichi ที่ DMW Village: ชุด Durability เน้น HP และป้องกัน, Swift เน้นพลังโจมตี, Assault เน้นดาเมจสกิล</p>`)
