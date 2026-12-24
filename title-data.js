@@ -170,7 +170,13 @@ const TITLES=[
 ["Master of the Marionette","ผจญภัย","จบเนื้อเรื่อง [Forest of the Marionette]",[["SK","+15%"],["HP","+1200"],["DS","+500"]],200],
 ["Liberator of the Metal Empire","ผจญภัย","จบเนื้อเรื่อง [Metal Empire/Underground City]",[["AT","+300"],["HT","+500"],["CD","+20%"]],200],
 ["Master of Clownery","ผจญภัย","จบเนื้อเรื่อง [The Top of a Nightmare]",[["EL","+20%","Pitch Black"],["HP","+2000"],["AT","+500"]],200],
-["Last Adventure","ผจญภัย","จบเนื้อเรื่อง [Spiral Mountain Area]",[["HP","+2000"],["DS","+2000"],["DE","+500"]],200]
+["Last Adventure","ผจญภัย","จบเนื้อเรื่อง [Spiral Mountain Area]",[["HP","+2000"],["DS","+2000"],["DE","+500"]],200],
+["Extreme Slash","อีเวนต์","แลกในอีเวนต์ True Warrior",[["HP","+2500"],["AT","+1000"],["CD","+20%"]],"","patch355"],
+["Extreme Power","อีเวนต์","แลกในอีเวนต์ True Warrior",[["HP","+2500"],["DS","+2500"],["SK","+20%"]],"","patch355"],
+["Extreme Defender","อีเวนต์","แลกในอีเวนต์ True Warrior",[["HP","+3000"],["DR","+10%"],["BL","+10%"]],"","patch355"],
+["6th Anniversary","อีเวนต์","ทำเควสต์ของ Cake (NPC) ที่ [DATS Center]",[["AT","+1000"],["SK","+20%"],["CD","+20%"]],"","patch355"],
+["Final Secret Technique","ดิจิมอน","ปลดล็อก {Jesmon GX} ทั้งจาก {Hackmon} และ {DemiMeramon} แล้วคุยกับ Calumon ที่ [DATS Center]",[["HP","+2500"],["AT","+1000"],["EL","+20%","Steel"]],"","patch355"],
+["Omega InForce","ดิจิมอน","ปลดล็อก {Omegamon X (Awaken)} ทั้งจาก {Agumon} และ {Gabumon} แล้วคุยกับ Calumon ที่ [DATS Center]",[["HP","+2500"],["AT","+1000"],["EL","+20%","Light"]],"","patch355"]
 ];
 // ชิปเซ็ต: ค่าสูงสุด R1-R17
 const CHIPFAM=[

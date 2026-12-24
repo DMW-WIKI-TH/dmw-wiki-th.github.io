@@ -1473,7 +1473,29 @@ const SEALS=[
 ["Delumon","SK",["+0.20%","+0.40%","+0.80%","+1.20%","+1.60%","+2.00%"],0,["Milestone System"],"1000"],
 ["Lucemon X","SK",["+0.20%","+0.40%","+0.80%","+1.20%","+1.60%","+2.00%"],0,["Infinite Mountain Dungeon 3.0"],"1000"],
 ["Ordinemon","SK",["+0.20%","+0.40%","+0.80%","+1.20%","+1.60%","+2.00%"],0,["Abyss Dungeon Exchange"],"3000"],
-["Omegamon Merciful Mode","SK",["+0.3%","+0.60%","+1.20%","+1.80%","+2.40%","+3.00%"],0,["Odaiba Park"],"1000"]
+["Omegamon Merciful Mode","SK",["+0.3%","+0.60%","+1.20%","+1.80%","+2.40%","+3.00%"],0,["Odaiba Park"],"1000"],
+["Holsmon","SK",[],0,["Hidden Valley"],"","patch355"],
+["Raidramon","SS",[],0,["Hidden Valley"],"","patch355"],
+["Goatmon","HP",[],0,["Hidden Valley"],"","patch355"],
+["Tururiemon","AT",[],0,["Hidden Valley"],"","patch355"],
+["Dobermon","CT",[],0,["Middle Town"],"","patch355"],
+["Magnamon X","BL",[],0,["Royal Knight's Dominion X (ดรอปและกล่องรางวัล)"],"","patch355"],
+["Sleipmon X","EV",[],0,["Royal Knight's Dominion X (ดรอปและกล่องรางวัล)"],"","patch355"],
+["Craniummon X","HP",[],0,["Royal Knight's Dominion X (ดรอปและกล่องรางวัล)"],"","patch355"],
+["Jesmon GX","SS",[],0,["Royal Knight's Dominion X (รางวัลเคลียร์ครบ 10, 20, 40, 60 และ 80 รอบ)"],"","patch355"],
+["Gammamon","AT",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["BetelGammamon","HP",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["KauzGammamon","EV",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["WezeGammamon","DE",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["Canoweissmon","DS",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["Siriusmon","SK",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["GulusGammamon","HT",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["Ryudamon","CT",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["GinRyumon","DE",[],0,["Random Event Seal Pack [E] (อีเวนต์)"],"","patch355"],
+["Gankoomon","AT",[],0,["Seal Master Event"],"","patch355"],
+["Duftmon","HT",[],0,["Seal Master Event"],"","patch355"],
+["ZeedMilleniummon","SK",[],0,["Seal Master Event"],"","patch355"],
+["Magnamon","DE",[],0,["Verdandi Terminal (raid)"],"","patch355"]
 ];
 const ATTRFARM=[
 ["Bakemon","Valley of Light","AT / DE","B4"],
@@ -1552,3 +1574,5 @@ const ITEMINFO=[
 ["Desert Sand Grain","วัตถุดิบ","แลกเป็น Shiny Desert Coin กับ Phantomon","มอนทุกตัวใน Server Continent Desert"]
 ];
 const ITEMNPC={"Mary":["DATS Center","แลก Arena Voucher แบบรายสัปดาห์ รายเดือน และรายซีซัน"],"Nanomon":["DATS Center","คราฟต์ DigiVice, Skill DigiCode, กล่องชิปเซ็ต, Attribute และ Data"],"Gotsumon":["D-Terminal","คราฟต์เครื่องประดับและชุด Four Holy Beasts กับ Fanglongmon"],"Taichi":["DATS Center","คราฟต์ Spiral KeyRing, เครื่องประดับ Spiral และ Corrupted"],"PawnChessmon W":["D-Terminal","แลก X-Antibody Factor"],"Takato":["DATS Center","คราฟต์ Goggles, D-Ark Vice และ Reborn"],"Digitamamon":["DATS Center","คราฟต์ DigiClone, Skill Memory, กำไล และ XAI"],"Kamemon":["DATS Center","แลก Digicore"],"Angemon":["Infinite Mountain","แลก Black Cogwheel"],"Wizardmon":["Server Continent Desert","แลก Shiny Desert Coin"],"Seraphimon":["DATS Center","แลก White Digizoid Token"],"Jijimon":["Server Continent Canyon","แลก Light of the Canyon"],"Phantomon":["Server Continent Desert","แลกเป็น Shiny Desert Coin"],"White-bearded Guru":["Server Continent Pyramid","แลก Hacking File of Datamon"]};
+// Augment จากโน้ตแพตช์ 3.5.5 ใน Discord ของเกม (2026-12-03 แก้ไข 2026-12-09)
+const AUGMENT={"slot":[["1","DS 20%"],["2","AT 8%, HP 10%, DS 20% หรือ SK 5%"],["3","DE 20%"],["4","AT 8%, HP 10% หรือ SK 5%"],["5","HP 20%"],["6","AT 8%, HP 10%, DS 20% หรือ SK 5%"]],"sub":[["AT / CD / HT",[["AT (ได้ 2 บรรทัด)","1–2%","2–3%","1–5"],["SK","0.7–1.4%","1.4–2.1%","1–5"],["DS","75–150","150–225","1–5"],["DS %","2.5–5%","5–7.5%","1–5"],["HP","75–150","150–225","1, 3, 5"],["HP %","1–2%","2–3%","1–6 (ช่อง 2 และ 4 ได้ 2 บรรทัด)"],["DE %","2.5–5%","5–7.5%","1–6"],["HT","75–150","150–225","1–6 (ช่อง 6 ได้ 2 บรรทัด)"],["ดาเมจธาตุ (สุ่มธาตุ)","2.5–5%","5–7.5%","6"]]],["SK / SS",[["AT","1–2%","2–3%","1–5"],["SK (ได้ 2 บรรทัด)","0.7–1.4%","1.4–2.1%","1–5"],["DS","75–150","150–225","1–5"],["DS %","2.5–5%","5–7.5%","1–5"],["HP","75–150","150–225","1, 3, 5"],["HP %","1–2%","2–3%","1–6 (ช่อง 2 และ 4 ได้ 2 บรรทัด)"],["DE %","2.5–5%","5–7.5%","1–6"],["SS","0.5–1%","1–1.5%","1–6 (ช่อง 6 ได้ 2 บรรทัด)"],["ดาเมจธาตุ (สุ่มธาตุ)","2.5–5%","5–7.5%","6"]]],["HP / DE",[["HP % (ได้ 2 บรรทัด)","1–3%","2–4%","1–5"],["HP %","1–3%","3–4%","6"],["DE % (ได้ 2 บรรทัด)","1–3%","2–4%","1–5"],["DE % (ได้ 2 บรรทัด)","1–3%","3–4%","6"],["AT","0.5–1%","1–1.5%","1–5"],["SK","0.35–0.7%","0.7–1.05%","1–5"],["HT","75–150","150–225","1–5"],["SS","0.25–0.5%","0.5–0.75%","1–5"],["BL","1–2%","2–3%","1–6"],["ดาเมจธาตุ (สุ่มธาตุ)","2.5–5%","5–7.5%","6"]]],["DS",[["AT (ได้ 2 บรรทัด)","1–2%","2–3%","1–5"],["DS %","2.5–5%","5–7.5%","1–6 (ช่อง 1–5 ได้ 2 บรรทัด)"],["HP %","1–2%","2–3%","1–5"],["HP %","1–3%","2–3%","6"],["SK (ได้ 2 บรรทัด)","0.7–1.4%","1.4–2.1%","1–5"],["HT","75–150","150–225","1–6"],["SS","0.5–1%","1–1.5%","1–6"],["ดาเมจธาตุ (สุ่มธาตุ)","2.5–5%","5–7.5%","6"]]]],"set":[["HP","4","HP +15%"],["DE","2","ป้องกัน +15%"],["AT","4","พลังโจมตี +20%"],["DS","2","DS +40%"],["DS","4","DS +90%"],["DS","6","DS +150%"],["CD","2","ดาเมจคริติคอล +10%"],["HT","2","ความแม่นยำ +1,500"],["SK","4","ดาเมจสกิล +20%"],["SS","2","Skill Shatter +5%"]],"s7":[["Omegamon X","F3 เปลี่ยนจากโจมตีหมู่เป็นเป้าเดียว ดาเมจพื้นฐาน 119,935 → 151,935 และบัฟเปลี่ยนจากดาเมจ Light เป็นดาเมจสุดท้าย (Final Damage) +15% นาน 3 วินาที"],["Omegamon Alter-B","F3 เพิ่มดาเมจต่อเนื่องรวม 50% ของดาเมจ F3 ใน 20 วินาที (ทุก 4 วินาที) แลกกับดาเมจพื้นฐาน 132,164 → 102,164"],["Gaioumon Itto Mode","ใช้ F3 แล้วได้โล่ 70% ของ HP ที่หายไป นาน 20 วินาที"]]};
