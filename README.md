@@ -2,7 +2,7 @@
 
 คู่มือและฐานข้อมูลภาษาไทยของเกม Digital Masters World ทำโดยแฟนเกม ไม่ใช่เว็บทางการ และไม่เกี่ยวข้องกับผู้พัฒนาเกม
 
-- ข้อมูล: [Digital Masters World Wiki](https://wiki.digitalmasters.world/wiki/index.php/Main_Page) ดึงเมื่อ 23 ธ.ค. 2569
+- ข้อมูล: [Digital Masters World Wiki](https://wiki.digitalmasters.world/wiki/index.php/Main_Page) ดึงเมื่อ 23–24 ธ.ค. 2569
 - ข่าวอัปเดต: สรุปจากประกาศใน Discord ของเกม
 - ภาพและชื่อ Digimon: เป็นของเจ้าของสิทธิ์ ภาพนำมาจากวิกิโดยไม่ทราบสิทธิ์การใช้งาน repo นี้ไม่ได้ให้สิทธิ์นำภาพไปใช้ต่อ
 
