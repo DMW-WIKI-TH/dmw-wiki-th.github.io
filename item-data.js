@@ -397,7 +397,7 @@ const CRAFTS=[
 ["Corrupted Gear Set [TA]","Taichi","Assistance Exchange",[["Ring of the Marine Dragon [TANK]",1],["Necklace of the Wooden Puppet [TANK]",1],["Earring of the Metalic Beast [TANK]",1],["Bracelet of the Cruel Clown [TANK]",1],["Void Crystal [Event]",1]],"50T","100%",1],
 ["Void Crystal","Taichi","Material",[["Core of Nothingness",150]],"50T","",1],
 ["Void Power Stone","Taichi","Consumables",[["Core of Nothingness",20]],"","",1],
-["Unsealed Box of Nothingness","Taichi","Reward Exchange",[["Sealed Box of Nothingness",1],["DNA of Darkness",1],["Apocalypse Catalyst",1]],"","",1],
+["Unsealed Box of Nothingness","Taichi","Reward Exchange",[["Sealed Box of Nothingness",1],["DNA of Darkness",1],["Apocalypse Catalyst [Alpha]",1],["Apocalypse Catalyst [Beta]",1]],"","",1],
 ["Marine Dragon Domain Entry","Taichi","Dungeon Pass",[["Marine Essence",200]],"","",1],
 ["Front Yard of Marionette Mansion Entry","Taichi","Dungeon Pass",[["Flora Essence",200]],"","",1],
 ["Back of the Empire Entry","Taichi","Dungeon Pass",[["Metalic Essence",200]],"","",1],
