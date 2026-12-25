@@ -803,7 +803,7 @@ $('wd').addEventListener('click',e=>{const b=e.target.closest('.jump');if(b)$('c
 // ---- ไอเทม
 const def=(f)=>{try{return f()}catch(e){return []}};
 const CR=def(()=>CRAFTS),EQ=def(()=>EQUIP),EC=def(()=>EQCMP),SE=def(()=>SEALS),AF=def(()=>ATTRFARM),II=def(()=>ITEMINFO),IN=typeof ITEMNPC==='undefined'?{}:ITEMNPC;
-const IT=new Map(),ikey=n=>{const k=sl(n.replace(/['’]/g,'').replace(/Memory Skill (Capsule|Cube)/,'Skill Memory $1').replace(/ Random 4 slots.*/,'').replace(/Lv\.?\s*(\d)/g,'Lv $1').replace(/Metallic Beast/g,'Metalic Beast'));return k.startsWith('sealed-')&&k.includes('of-four-holy-beasts')?k.slice(7):k};
+const IT=new Map(),ikey=n=>{const k=sl(n.replace(/['’]/g,'').replace(/Memory Skill (Capsule|Cube)/,'Skill Memory $1').replace(/ Random 4 slots.*/,'').replace(/Lv\.?\s*(\d)/g,'Lv $1').replace(/Metallic Beast/g,'Metalic Beast'));return k.startsWith('sealed-')&&k.includes('of-four-holy-beasts')?k.slice(7):/^(ring-of-the-marine-dragon|necklace-of-the-wooden-puppet|earring-of-the-metalic-beast|bracelet-of-the-cruel-clown)-ta$/.test(k)?k+'nk':k};
 const item=n=>{const k=ikey(n);if(!k)return null;let o=IT.get(k);if(!o){o={id:k,n:n.replace(/\s+/g,' ').trim(),k:new Set(),c:[],u:[],d:[],q:[],e:[],g:[]};IT.set(k,o)}return o};
 const put=(n,k,v,f)=>{const o=item(n);if(o){o.k.add(k);if(f)o[f].push(v)}};
 // "20× ชื่อ (ไม่การันตี)" -> ชื่อ
@@ -852,6 +852,8 @@ const ihead=(t,k,col,tags,desc,up=['items','ไอเทม','ไอเทมท
 const pan=(t,k,h,w)=>h?`<section class="pn${w?' w':''}"><h2>${li(k)}${t}</h2>${h}</section>`:'';
 // หน้ารวม เช่น Seal หรือ NPC: หัวเรื่องแล้วตามด้วยแผงเดียว
 const sub=(t,k,body,art)=>ihead(t,k,undefined,undefined,undefined,undefined,art)+`<div class="pn w">${body.replace(/<(\/?)h3/g,'<$1h2')}</div>`;
+// จุดที่วิกิน่าจะเขียนผิด บอกไว้ใต้สูตร
+const recn=n=>[/^(Ring of the Marine Dragon|Earring of the Metalic Beast) \[/.test(n)?'วิกิเขียนชื่อ Ring กับ Earring ของ Fanglongmon’s Ultimate Ancient สลับกันในสูตรนี้ แต่ใช้ไอคอนตรงชนิด เว็บจึงใส่ชื่อตามไอคอน เช็กกับ Taichi ก่อนคราฟต์':'',n==='Ring of the Marine Dragon [TANK]'?'ค่าทำ 50T ตามวิกิ แต่สาย AA และ SK ใช้ 10T':''].filter(Boolean).map(x=>`<p class="note gap">${x}</p>`).join('');
 const idet=o=>{const k=kind(o);
   const d=[...new Map(o.d.map(x=>[x[0].id+x[1],x])).values()],g=[...new Map(o.g.map(x=>[x[0].id+x[1],x])).values()];
   const lone=!o.i&&!o.e.length&&!o.c.length&&!d.length&&!g.length&&!o.q.length;
@@ -861,7 +863,7 @@ const idet=o=>{const k=kind(o);
   (o.t?pan('ใช้เข้าดันเจี้ยน','gate',`<p>${o.t.map(g=>pl(g.n)).join(', ')}</p>`,1):'')+
   (rel.length?`<p class="lk w">${rel.join('')}</p>`:'')+
   pan('ข้อมูลอุปกรณ์','gear',o.e.map(eqd).join(''),1)+
-  (o.c.length?pan('คราฟต์หรือแลก','ham',T(['ได้รับ','NPC','ใช้','ค่าทำ','โอกาส'],o.c.map(c=>[c[6]+' ชิ้น',npc(c[1]),matl(c[3]),E(c[4]==='Free'?'ฟรี':c[4]),E(c[5])])),1):'')+
+  (o.c.length?pan('คราฟต์หรือแลก','ham',T(['ได้รับ','NPC','ใช้','ค่าทำ','โอกาส'],o.c.map(c=>[c[6]+' ชิ้น',npc(c[1]),matl(c[3]),E(c[4]==='Free'?'ฟรี':c[4]),E(c[5])]))+recn(o.n),1):'')+
   (d.length?pan('ได้จากดันเจี้ยน','gate',list(d,x=>`<li>${pl(x[0].n)}: ${E(x[1])}${x[2]&&x[2]!=='1'?` ได้ ${E(x[2])}`:''}${x[3]?' <span class="note">ไม่การันตี</span>':''}</li>`)):'')+
   (g.length?pan('ดรอปจากมอนสเตอร์','paw',list(g,x=>`<li>${mi(x[1])}${lk(x[1])} ที่ ${pl(x[0].n)}</li>`)):'')+
   (o.q.length?pan('รางวัลเควสต์','scroll',list([...new Set(o.q)],x=>`<li>${E(x)}</li>`)):'')+
