@@ -339,6 +339,9 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 @media(min-width:1240px){.sm .en{grid-template-columns:32px minmax(0,1fr);gap:0 8px;padding:8px}.sm .en .ei{width:32px;height:32px}.sm .en b{font-size:15px}}
 .mbs .en{grid-template-columns:44px minmax(0,1fr)}
 .mc{border:1px solid var(--edge);border-radius:10px;margin:10px 0;background:#0a1c38}.mc summary{padding:11px 14px;font-weight:600}.mc .note{font-weight:400}.mc .ml{list-style:none;columns:1;margin:0;padding:0 14px 8px}.ml li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;padding:9px 0 9px 12px;border-top:1px solid var(--c-border);border-left:4px solid #25bfff}.ml li.r{border-left-color:#ff6b6b;background:rgba(255,107,107,.08)}.ml .ty.h{background:#b32f2f}
+.pn ol.ml{padding:0;margin:8px 0 14px}
+.pn ol.ml li{margin:0}
+@media(min-width:761px){.pn ol.ml li{grid-template-columns:230px minmax(0,1fr)}}
 .lgd{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:15px;margin:0 0 6px}.lgd .al{margin:0;padding:2px 12px}
 .nu #wd :is(h3){margin-top:14px}.nu #wd .pn>h2+h3{margin-top:0}.nu #wd table+h3{margin-top:22px}.nu #wd .bl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 16px}#tv td:first-child{white-space:nowrap}.kn a{display:inline-block}:is(#guide,#dex,#world) footer.band{padding-block:24px 40px}.nu main.band,#dex main.band,#guide .gb{padding-bottom:28px}.nu #wd .pn>p{max-width:80ch}
 @media(max-width:1000px){#dd .st2{grid-template-columns:minmax(0,1fr)}}
@@ -885,7 +888,7 @@ const gdet=d=>{const g=gsort(d),tf=tfarm(d.n),npw=NP.filter(x=>x[3]==='dungeons-
   +(g.o.length?pan('กติกาและข้อควรรู้','scroll',ul(g.o),1,'b'):'')
   +(d.day?pan('บอสประจำวัน','sword',T(['วัน','Normal','บอสลับ Normal','Hard','บอสลับ Hard'],d.day.map(r=>[r[0],...r.slice(1).map(x=>x?mi(x)+lk(x):lk(x))])),1):'')
   +(d.b?pan(d.b.length>6?'บอสและมอนสเตอร์':'บอส','sword',d.b.every(b=>!b[2]&&!b[5])?`<ul class="pl bl">${d.b.map(b=>`<li>${mi(b[0])}${b[1]?lk(b[1],b[0]):E(b[0])}</li>`).join('')}</ul>`:T(['ชื่อ','Attribute · ธาตุ','เลเวล','HP'],d.b.map(b=>[mi(b[0])+(b[1]?lk(b[1],b[0]):E(b[0])),ae(b[2],b[3]),E(b[4]||''),b[5]?N(b[5]):''])),1):'')
-  +gmech(d.n)+(d.d?pan('ดีบัฟในดันเจี้ยน','warn',ul(d.d.map(x=>x[0]+': '+x[1])),1,'r'):'')
+  +ghow(vd)+gmech(d.n)+(d.d?pan('ดีบัฟในดันเจี้ยน','warn',ul(d.d.map(x=>x[0]+': '+x[1])),1,'r'):'')
   +(d.x?pan('ของรางวัล','box',`<p class="note">ในกล่องอาจสุ่มได้เพียงบางชิ้น</p>${d.x.map(x=>`<details${x[1].length>5?'':' open'}><summary>${E(x[0])}${x[1].length>5?` (${x[1].length} รายการ)`:''}</summary><ul>${x[1].map(i=>`<li>${rwi(i)}</li>`).join('')}</ul></details>`).join('')}`,1,'g'):'')+qPan(d)
   +(vs.length?pan('วิดีโอประกอบ','star',`<p class="lk">${vs.map((v,i)=>`<a href="${E(v)}" target="_blank" rel="noopener">วิดีโอ${vs.length>1?' '+(i+1):'วิธีสู้'} (เว็บภายนอก)</a>`).join('')}</p>`,1):'')+src(d)};
 const qPan=o=>{const h=qAt(o);return h?pan('เควสต์','scroll',h.replace(/<h3[^>]*>.*?<\/h3>/,''),1):''};
@@ -1196,6 +1199,10 @@ const fm=s=>{let o='',p=0;for(const m of String(s).matchAll(/\[\[([^\]|]+)(?:\|(
 const gul=a=>`<ul class="il">${a.map(x=>`<li>${fm(x)}</li>`).join('')}</ul>`;
 const gct=c=>typeof c==='string'?`<p>${fm(c)}</p>`:c.ul?gul(c.ul):c.t?`<div class="gst">${T(c.t[0],c.t[1].map(r=>r.map(fm)))}</div>`:c.h?`<h3 class="gap">${E(c.h)}</h3>`:`<p class="note gap">${fm(c.n)}</p>`;
 const gby=(by,u)=>`<p class="note gap">${SU}เรียบเรียงเป็นภาษาไทยจากไกด์ของ ${E(by)} ในห้อง guides ของ <a href="${DSC}">Discord ของเกม</a> ฉบับ ${thd(u)} เป็นคำแนะนำของผู้เล่น ตัวเลขและกลไกอาจเปลี่ยนตามแพตช์</p>`;
+// วิธีลงทีละขั้นตามคลิปผู้เล่น: how ใน GMECH = {v:รหัสคลิป,by,u,lang,len,sub,st:[[วินาที,หัวข้อ,วิธีทำ,ห้ามพลาด]],n:หมายเหตุ}
+const ghow=g=>{const h=g.how;if(!h)return '';const u=t=>`https://youtu.be/${E(h.v)}${t?'?t='+t:''}`,mm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  return pan('วิธีลงทีละขั้น','scroll',`<p class="lk"><a href="${u(0)}" target="_blank" rel="noopener">ดูคลิปเต็มบน YouTube</a></p><p class="note">คลิป${E(h.lang)} ยาว ${E(h.len)} ${E(h.sub)}</p>
+<ol class="ml">${h.st.map((r,i)=>`<li class="${r[3]?'r':'b'}"><b>${i+1}. ${E(r[1])}</b><span>${r[3]?'<span class="ty h">ห้ามพลาด</span> ':''}${fm(r[2])} <a href="${u(r[0])}" target="_blank" rel="noopener" aria-label="ดูคลิปที่นาที ${mm(r[0])}">คลิป ${mm(r[0])}</a></span></li>`).join('')}</ol>${h.n?`<div class="al y"><b>ข้อมูลที่ไม่ตรงกัน</b><p>${E(h.n)}</p></div>`:''}<p class="note gap">สรุปเป็นภาษาไทยจากคลิปของ ${E(h.by)} ลงวันที่ ${thd(h.u)} เป็นคำแนะนำของผู้เล่น ไม่ใช่ข้อมูลทางการ</p>`,1,'g')};
 const gmech=n=>{const D=typeof GMECH==='undefined'?{}:GMECH,a=D[n];if(!a)return '';const g=a.same?D[a.same]:a,P=g.ph||[];
   return pan('กลไกบอสและวิธีหลบ','sword',(a.same?`<p class="note">ใช้ไกด์เดียวกับ ${pl(a.same)}</p>`:'')+(g.note?`<p>${fm(g.note)}</p>`:'')+(g.need?`<div class="al b"><b>ทีมที่ใช้</b>${gul(g.need)}</div>`:'')
   +(P.length?'<p class="lgd"><span class="al r">อันตราย ห้ามพลาด</span><span class="al b">ข้อมูลทั่วไป</span></p>':'')
