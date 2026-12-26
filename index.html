@@ -75,6 +75,7 @@ code{font:600 15px/1.5 Consolas,monospace;overflow-wrap:anywhere}
 #dn,#mn,#gn,#qn,#itn,#kn,#tn{margin:20px 0 6px}
 .dr{display:grid;grid-template-columns:minmax(0,1fr) 64px repeat(4,72px);gap:10px;padding:10px 8px;border-top:1px solid var(--line);text-decoration:none;align-items:center}
 .dr>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.tn{display:block;font:500 14px/1.5 Prompt,sans-serif;color:#cfe3ff;overflow-wrap:anywhere}.hd h1+.tn{font-size:clamp(18px,2vw,24px)}.en .tn{font-size:13px}.egl{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}.egl li{padding:10px 14px;border:1px solid var(--edge);border-radius:10px;background:#0a1c38}.egl b,.egl small{display:block}.egl small{font-size:14px;color:#b3c4de}
 .dr b{display:block;line-height:1.4}.dr small{color:var(--soft);font-size:14px}a.dr:hover{background:var(--tint)}
 .dh{color:var(--soft);font-weight:600;font-size:14px;border:0}.rk{font-weight:600;color:var(--hot)}
 #dm{margin-top:18px}
@@ -421,7 +422,7 @@ a.en:hover{border-color:var(--c-accent);background:#0f3060}.en.me{border:2px sol
 <main class="band"><div class="in">
 <div id="dl" class="lst">
 <form class="fp pn" id="ff" role="search" aria-label="ค้นหาและกรองดิจิมอน">
-<label>ค้นหาชื่อ สกิล หรือแผนที่<input id="fq" type="search" autocomplete="off" placeholder="เช่น Beelzemon"></label>
+<label>ค้นหาชื่อ สกิล หรือแผนที่<input id="fq" type="search" autocomplete="off" placeholder="เช่น Beelzemon หรือ อากูมอน"></label>
 <button type="button" class="ft2" id="ft" aria-expanded="false" aria-controls="fx">ตัวกรอง</button>
 <div id="fx" class="fx"><label>ร่าง<select id="ff1"></select></label>
 <fieldset><legend>Attribute</legend><div class="ch" data-s="ff2"></div></fieldset><select id="ff2" hidden></select>
@@ -526,15 +527,20 @@ cmds.forEach((c,i)=>$('cp'+i).addEventListener('click',async e=>{const b=e.curre
 <script src="skill-data.js"></script>
 <script src="title-data.js"></script>
 <script src="guide-data.js"></script>
+<script src="thai-data.js"></script>
 <script>
+// ชื่อไทย: thN = ชื่อไทยของดิจิมอน thS = ตัดวรรคและวงเล็บก่อนเทียบ thHit = คำค้นภาษาไทยตรงกับชื่อ thT = บรรทัดชื่อไทยใต้ชื่ออังกฤษ
+const thN=n=>typeof THAI!=='undefined'&&Object.hasOwn(THAI,n)?THAI[n]:'',thL=n=>typeof EGG_LINE!=='undefined'&&Object.hasOwn(EGG_LINE,n)?EGG_LINE[n]:[],thS=s=>s.toLowerCase().replace(/[\s()[\]:-]/g,''),thQ=n=>thS([thN(n),...thL(n).map(x=>x[1])].join('|')),thHit=(q,t)=>/[ก-๙]/.test(q)&&!!t&&t.includes(thS(q)),thT=n=>thN(n)?`<span class="tn">${thN(n)}</span>`:'';
+// ชื่อไทยของไข่ เช่น "DemiDevimon (Boltmon) Egg" ถ้าชื่อไม่ตรงกับดิจิมอนหรือสายไหนเลยจะว่างไว้
+const thEL=new Map(typeof EGG_LINE==='undefined'?[]:Object.values(EGG_LINE).flat()),thE=n=>{const m=n.match(/^(.+?) (?:Digi-?)?Egg( Lv\.\S+)?$/i),t=m&&(thEL.get(m[1])||thN(m[1]));return t?'ไข่'+t+(m[2]||''):''},thX=n=>thE(n)?`<span class="tn">${thE(n)}</span>`:'';
 const thd=s=>s.replace(/^(\d+)-(\d+)-(\d+)$/,(m,y,o,x)=>+x+' '+['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][o-1]+' '+(+y+543));
 {
 const $=i=>document.getElementById(i),E=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L=['HP','DS','AT','AS','CT','HT','DE','EV'],TH=['พลังชีวิต (HP)','พลังสกิล (DS)','โจมตี (AT)','ความเร็วตี (AS)','คริติคอล (CT)','แม่นยำ (HT)','ป้องกัน (DE)','หลบ (EV)'];
 const RK=['SSS+','SSS','SS+','SS','S+','S','A+','A','U'];
 const all=typeof DIGIMON==='undefined'?[]:DIGIMON,by=new Map(),slug=new Map();
-for(const d of all){let s=d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');while(slug.has(s))s+='-2';d.id=s;slug.set(s,d);by.set(d.n,d);if(typeof ROLES!=='undefined'&&ROLES[d.n]){d.ro=ROLES[d.n];d.c=[...new Set([d.c,...d.ro.map(r=>r.c)].filter(Boolean))]}
-  d.q=[d.n,...(d.loc||[]),...(d.k||[]).map(k=>k[0]),...(d.ro||[]).flatMap(r=>r.k.map(k=>k[0]))].join(' ').toLowerCase()}
+for(const d of all){let s=d.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');while(slug.has(s))s+='-2';d.id=s;d.th=thN(d.n);slug.set(s,d);by.set(d.n,d);if(typeof ROLES!=='undefined'&&ROLES[d.n]){d.ro=ROLES[d.n];d.c=[...new Set([d.c,...d.ro.map(r=>r.c)].filter(Boolean))]}
+  d.tq=thQ(d.n);d.q=[d.n,...thL(d.n).map(x=>x[0]),...(d.loc||[]),...(d.k||[]).map(k=>k[0]),...(d.ro||[]).flatMap(r=>r.k.map(k=>k[0]))].join(' ').toLowerCase()}
 const fmt=(v,i)=>v==null?'–':i===4||i===7?v+'%':i===3?String(v):v.toLocaleString('en-US');
 const sel=[['ff1','f'],['ff2','a'],['ff3','e'],['ff4','r'],['ff5','c'],['ff7','fam']];
 const nm={AA:'AA (โจมตีปกติ)',SK:'SK (สกิล)',Tank:'แทงก์',Support:'ซัพพอร์ต'};
@@ -580,17 +586,17 @@ const artInit=()=>fetch(APK+'index.json').then(r=>r.ok?r.json():null).then(m=>{i
 // ดิจิมอนเด่นในหน้าแรก: แก้รายชื่อที่ FD และสร้าง packs/h.json ใหม่ (ภาพการ์ดเฉพาะตัวในแถวนี้ หน้าแรกจึงไม่ต้องโหลดชุดใหญ่)
 // ตัวใหม่ ใส่คีย์ภาพใน h.json เป็นช่องที่ 3 จะมีป้าย "ใหม่" ถ้าไม่มีในฐานข้อมูลการ์ดจะพาไปหน้าอัปเดต
 const FD=[["Jesmon GX","ตัวใหม่ในแพตช์ 3.5.5","new-jesmon-gx"],["Omegamon X (Awaken)","ตัวใหม่ในแพตช์ 3.5.5","new-omegamon-x-awaken"],["Omegamon Merciful Mode", "พลังโจมตี 5,000 → 5,500"], ["Dukemon Crimson Mode (Shin)", "เพิ่มบทบาทแทงก์"], ["ChaosDukemon Crimson Mode (Shin)", "เพิ่มบทบาทแทงก์"], ["Gaioumon Itto Mode", "บัฟ F3 สูงสุด 50%"], ["Omegamon Alter-B", "บัฟ F3 นาน 60 วินาที"], ["Bagramon", "แก้ช่องร่างแล้ว"]].filter(f=>f[2]||by.has(f[0]));
-$('fdg').innerHTML=FD.map(f=>{if(f[2])return `<a class="nw1" href="#${by.has(f[0])?'dex-'+by.get(f[0]).id:'updates'}"><span class="fi">${egg({})}</span><span class="ft1"><b>${E(f[0])}</b><small>${E(f[1])}</small></span><i>ใหม่</i></a>`;const d=by.get(f[0]);return `<a href="#dex-${d.id}" style="--el:${EC[d.e]||'#9aacc8'}"><span class="fi">${egg(d)}</span><span class="ft1"><b>${E(d.n)}</b><small>${E(f[1])}</small></span>${d.r?`<i>${E(d.r)}</i>`:''}</a>`}).join('');
+$('fdg').innerHTML=FD.map(f=>{if(f[2])return `<a class="nw1" href="#${by.has(f[0])?'dex-'+by.get(f[0]).id:'updates'}"><span class="fi">${egg({})}</span><span class="ft1"><b>${E(f[0])}</b>${thT(f[0])}<small>${E(f[1])}</small></span><i>ใหม่</i></a>`;const d=by.get(f[0]);return `<a href="#dex-${d.id}" style="--el:${EC[d.e]||'#9aacc8'}"><span class="fi">${egg(d)}</span><span class="ft1"><b>${E(d.n)}</b>${thT(d.n)}<small>${E(f[1])}</small></span>${d.r?`<i>${E(d.r)}</i>`:''}</a>`}).join('');
 const feat=()=>pack('h').then(m=>FD.forEach((f,n)=>{const p=pics.get(f[0]),u=f[2]?m[f[2]]:p&&m[p.file.replace(/\..*/,'')];if(!/^data:image\/webp;base64,/.test(u||''))return;const i=new Image();i.alt='';i.src=u;$('fdg').children[n].firstElementChild.replaceChildren(i)})).catch(()=>packs.delete('h'));
 fetch(PIC+'image-manifest.json').then(r=>r.ok?r.json():{}).then(m=>{for(const p of m.images||[])if(p&&(p.status==='approved'||p.status==='private-use'&&m.showPrivate===true)&&by.has(p.digimon)&&/^[a-z0-9-]+\.(png|webp|jpg)$/.test(p.file||'')&&txt(p.source)&&txt(p.license)&&txt(p.attribution))pics.set(p.digimon,p);if(pics.size){document.body.classList.add('haspic');repaint();feat()}if(m.showPrivate===true)artInit()}).catch(()=>{});
 // ไฟล์ภาพเปิดไม่ได้ ให้กลับไปใช้ภาพแทน
 document.addEventListener('error',e=>{const b=e.target.tagName==='IMG'&&e.target.closest('[data-pic]');if(b){pics.delete(slug.get(b.dataset.pic).n);repaint()}},true);
-const row=d=>`<a class="dr" href="#dex-${d.id}"><span><b>${E(d.n)}${d.cd?' *':''}</b><small>${E([d.f,d.a,d.e,cs(d)].filter(Boolean).join(' · '))}</small></span><span class="rk">${E(d.r||'')}</span>${[0,2,6,3].map(i=>`<span data-k="${L[i]}">${d.s?fmt(d.s[i],i):'–'}</span>`).join('')}</a>`;
-const card=d=>`<a class="dc" href="#dex-${d.id}" style="--el:${EC[d.e]||'#9aacc8'}"><span class="di" data-pic="${d.id}">${pic(d)}</span><span class="dx"><b>${E(d.n)}${d.cd?' *':''}</b><small>${E([d.f,d.e,Array.isArray(d.c)?cs(d):cn(d)].filter(Boolean).join(' · '))}</small></span><span class="bgs"><i class="bg a ${E(d.a||'')}">${E(d.a||'–')}</i>${d.r?`<i class="bg r">${E(d.r)}</i>`:''}</span>${d.s?`<span class="ds">${[0,2,6,3].map(i=>`<span>${L[i]} <b>${fmt(d.s[i],i)}</b></span>`).join('')}</span>`:'<span class="ds no">วิกิยังไม่มีค่าสถานะ</span>'}</a>`;
+const row=d=>`<a class="dr" href="#dex-${d.id}"><span><b>${E(d.n)}${d.cd?' *':''}</b>${thT(d.n)}<small>${E([d.f,d.a,d.e,cs(d)].filter(Boolean).join(' · '))}</small></span><span class="rk">${E(d.r||'')}</span>${[0,2,6,3].map(i=>`<span data-k="${L[i]}">${d.s?fmt(d.s[i],i):'–'}</span>`).join('')}</a>`;
+const card=d=>`<a class="dc" href="#dex-${d.id}" style="--el:${EC[d.e]||'#9aacc8'}"><span class="di" data-pic="${d.id}">${pic(d)}</span><span class="dx"><b>${E(d.n)}${d.cd?' *':''}</b>${thT(d.n)}<small>${E([d.f,d.e,Array.isArray(d.c)?cs(d):cn(d)].filter(Boolean).join(' · '))}</small></span><span class="bgs"><i class="bg a ${E(d.a||'')}">${E(d.a||'–')}</i>${d.r?`<i class="bg r">${E(d.r)}</i>`:''}</span>${d.s?`<span class="ds">${[0,2,6,3].map(i=>`<span>${L[i]} <b>${fmt(d.s[i],i)}</b></span>`).join('')}</span>`:'<span class="ds no">วิกิยังไม่มีค่าสถานะ</span>'}</a>`;
 const LB={ff1:'ร่าง',ff2:'Attribute',ff3:'ธาตุ',ff4:'Rank',ff5:'โจมตี',ff7:'Family'};
 const draw=()=>{
   const q=$('fq').value.trim().toLowerCase(),so=$('ff6').value;
-  const r=all.filter(d=>(!q||d.q.includes(q))&&sel.every(([i,k])=>!$(i).value||[d[k]].flat().includes($(i).value)));
+  const r=all.filter(d=>(!q||d.q.includes(q)||thHit(q,d.tq))&&sel.every(([i,k])=>!$(i).value||[d[k]].flat().includes($(i).value)));
   if(so==='r')r.sort((a,b)=>(a.r?RK.indexOf(a.r):99)-(b.r?RK.indexOf(b.r):99));
   else if(so!=='n'){const i=+so,g=i===3?-1:1,v=d=>d.s&&d.s[i]!=null?d.s[i]*g:-1e9;r.sort((a,b)=>v(b)-v(a))}
   $('dn').textContent=all.length?(r.length?`พบ ${r.length} จาก ${all.length} ตัว`:`พบ 0 จาก ${all.length} ตัว`):'โหลดข้อมูลดิจิมอนไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';
@@ -617,7 +623,7 @@ const evo=d=>{const lv=new Map([...levels(up,d.n,-1),...levels(dn,d.n,1)]),cols=
   for(const [n,l] of lv)cols.set(l,[...(cols.get(l)||[]),n]);
   const id=new Map([...lv.keys()].map((n,i)=>[n,i]));for(const a of lv.keys())for(const b of dn.get(a)||[])if(lv.has(b))edges.push([id.get(a),id.get(b)]);
   const node=n=>{const x=by.get(n),me=n===d.n,v=[...(up.get(n)||[])].filter(p=>lv.has(p)),t=x&&!me?'a':'div';
-    return `<${t} class="en${me?' me':''}${x?'':' no'}" data-i="${id.get(n)}"${t==='a'?` href="#dex-${x.id}"`:''}${me?' aria-current="true"':''} style="--el:${x&&EC[x.e]||'#9aacc8'}">${x&&EC[x.e]?ei(x.e):'<span></span>'}<b><i class="ski" data-art="y:${E(n)}"></i>${E(n)}</b><small>${x?E(x.f||''):'ยังไม่มีข้อมูลในเว็บ'}${v.length?`<span class="vi">มาจาก ${v.map(E).join(', ')}</span>`:''}</small></${t}>`};
+    return `<${t} class="en${me?' me':''}${x?'':' no'}" data-i="${id.get(n)}"${t==='a'?` href="#dex-${x.id}"`:''}${me?' aria-current="true"':''} style="--el:${x&&EC[x.e]||'#9aacc8'}">${x&&EC[x.e]?ei(x.e):'<span></span>'}<b><i class="ski" data-art="y:${E(n)}"></i>${E(n)}</b><small>${thT(n)}${x?E(x.f||''):'ยังไม่มีข้อมูลในเว็บ'}${v.length?`<span class="vi">มาจาก ${v.map(E).join(', ')}</span>`:''}</small></${t}>`};
   return `<div class="ev${cols.size>5?' sm':''}" id="ev"><svg class="ln" aria-hidden="true"></svg>${[...cols].sort((a,b)=>a[0]-b[0]).map(([l,ns])=>`<div class="ec"><h3>${l<0?`ก่อนหน้า ${-l} ขั้น`:l?`ถัดไป ${l} ขั้น`:'ตัวที่กำลังดู'}</h3>${ns.map(node).join('')}</div>`).join('')}</div>`};
 const wires=()=>{const v=$('ev');if(!v)return;const g=v.firstElementChild,o=v.getBoundingClientRect(),at=i=>v.querySelector(`[data-i="${i}"]`).getBoundingClientRect();
   g.innerHTML=getComputedStyle(g).display==='none'?'':edges.map(([a,b])=>{const p=at(a),q=at(b),x=p.right-o.left,y=p.top+p.height/2-o.top,X=q.left-o.left,Y=q.top+q.height/2-o.top,m=X-17;return `<path d="M${x} ${y}H${Math.max(x,m-10)}C${m+6} ${y} ${m-6} ${Y} ${X} ${Y}"/>`}).join('')};
@@ -637,12 +643,13 @@ const detail=d=>{
   const rh=['สกิล','ดาเมจ Lv1','เพิ่มต่อเลเวล','คูลดาวน์'];
   const rk=d.ro?d.ro.map(r=>`<section class="pn w">${hx('<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>','สกิลบทบาท '+E(nm[r.c]||r.c))}<table class="stack"><thead><tr>${rh.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.k.map((k,n)=>'<tr>'+k.map((v,i)=>`<td data-l="${rh[i]}">${i?'':`<i class="ski" data-art="s:${E(d.n+'|'+v)}"></i>F${n+1} `}${v==null?'–':i?v.toLocaleString('en-US')+(i===3?' วิ':''):E(v)}</td>`).join('')+'</tr>').join('')}</tbody></table><h3 class="gap">ผลของสกิล</h3><ul class="il">${r.x.map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`).join('\n'):'';
   $('dd').style.setProperty('--el',EC[d.e]||'#9aacc8');
-  $('dd').innerHTML=`<section class="pn hd w"><div class="pt" data-pic="${d.id}">${pic(d,1)}</div><div><p class="bc"><a href="#home">หน้าหลัก</a> › <a href="#dex">ฐานข้อมูลดิจิมอน</a></p><h1 tabindex="-1" id="dt">${E(d.n)}</h1><div class="bgs">${d.r?`<i class="bg r">Rank ${E(d.r)}</i>`:''}<i class="bg a ${E(d.a||'')}">${E(d.a||'–')}</i>${[d.f,d.e,d.t].filter(Boolean).map(x=>`<i class="bg f">${E(x)}</i>`).join('')}</div></div><a class="bt o" href="#dex">← รายชื่อทั้งหมด</a></section>${BAL[d.n]?`<section class="pn w">${hx('<path d="M12 3L2 20h20zM12 10v5M12 17.500v.5"/>','ปรับสมดุลในแพตช์ 3.5.5')}<ul class="il">${BAL[d.n].map(x=>`<li>${E(x)}</li>`).join('')}</ul><p class="note">ค่าสถานะและสกิลหลักในหน้านี้มาจากวิกิและยังเป็นค่าก่อนแพตช์ <a href="#updates">ดูอัปเดตเกม</a></p></section>`:''}
+  $('dd').innerHTML=`<section class="pn hd w"><div class="pt" data-pic="${d.id}">${pic(d,1)}</div><div><p class="bc"><a href="#home">หน้าหลัก</a> › <a href="#dex">ฐานข้อมูลดิจิมอน</a></p><h1 tabindex="-1" id="dt">${E(d.n)}</h1>${thT(d.n)}<div class="bgs">${d.r?`<i class="bg r">Rank ${E(d.r)}</i>`:''}<i class="bg a ${E(d.a||'')}">${E(d.a||'–')}</i>${[d.f,d.e,d.t].filter(Boolean).map(x=>`<i class="bg f">${E(x)}</i>`).join('')}</div></div><a class="bt o" href="#dex">← รายชื่อทั้งหมด</a></section>${BAL[d.n]?`<section class="pn w">${hx('<path d="M12 3L2 20h20zM12 10v5M12 17.500v.5"/>','ปรับสมดุลในแพตช์ 3.5.5')}<ul class="il">${BAL[d.n].map(x=>`<li>${E(x)}</li>`).join('')}</ul><p class="note">ค่าสถานะและสกิลหลักในหน้านี้มาจากวิกิและยังเป็นค่าก่อนแพตช์ <a href="#updates">ดูอัปเดตเกม</a></p></section>`:''}
 <section class="pn">${hx('<path d="M4 20V11M10 20V5M16 20v-7M21 20H2"/>',d.src?'ค่าสถานะแยกตามบทบาท':'ค่าสถานะ')}${d.src?rs:st}</section>
 <section class="pn">${hx('<path d="M4 5h16v14H4zM8 10h8M8 14h5"/>','ข้อมูลทั่วไป')}<dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></section>
-<section class="pn w">${hx('<path d="M4 6h5v5H4zM15 3h5v5h-5zM15 14h5v5h-5zM9 8h3v-2h3M12 8v8h3"/>','สายพัฒนา')}${evo(d)}</section>
+<section class="pn w">${hx('<path d="M4 6h5v5H4zM15 3h5v5h-5zM15 14h5v5h-5zM9 8h3v-2h3M12 8v8h3"/>','สายพัฒนา')}${evo(d)}</section>${thL(d.n).length?`
+<section class="pn w">${hx('<path d="M12 3c4 0 7 6 7 10a7 7 0 0 1-14 0c0-4 3-10 7-10zM5 13l4-2 3 3 3-3 4 2"/>','ไข่ที่แยกสาย')}<ul class="egl">${thL(d.n).map(x=>`<li><b>${E(x[1])}</b><small>${E(x[0])}</small></li>`).join('')}</ul><p class="note">ชื่อในวงเล็บคือสายที่ไข่ใบนั้นพัฒนาไปได้ บางชื่ออาจเป็นสายเดียวกันที่เรียกตามร่างคนละขั้น</p></section>`:''}
 ${d.src?'':`<section class="pn w">${hx('<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>','สกิล')}${sk}</section>${rs?`<section class="pn w">${hx('<path d="M4 20V11M10 20V5M16 20v-7M21 20H2"/>','ค่าสถานะบทบาทใหม่')}${rs}</section>`:''}`}${rk}
-<p class="note w"><span data-credit="${d.id}">${credit(d)}</span> · ${d.src?`ค่าสถานะและสกิลจากโน้ตแพตช์ 3.5.5 ช่อง patch-notes ใน Discord ของเกม ${thd(d.u)}`:`หน้านี้ในวิกิแก้ล่าสุด ${thd(d.u)} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(d.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a>`}</p>`;
+<p class="note w"><span data-credit="${d.id}">${credit(d)}</span> · ${d.th?(THAI_OWN.has(d.n)?'ชื่อไทยตั้งขึ้นเอง ยังไม่พบในวิกิไทย':'ชื่อไทยเทียบจาก <a href="https://dmothaiwiki.vercel.app/digimon">DMO Thai Wiki</a>')+' · ':''}${d.src?`ค่าสถานะและสกิลจากโน้ตแพตช์ 3.5.5 ช่อง patch-notes ใน Discord ของเกม ${thd(d.u)}`:`หน้านี้ในวิกิแก้ล่าสุด ${thd(d.u)} · <a href="https://wiki.digitalmasters.world/wiki/index.php/${encodeURIComponent(d.n.replace(/ /g,'_'))}">เปิดหน้าในวิกิ</a>`}</p>`;
   wo2.disconnect();if($('ev'))wo2.observe($('ev'));
 };
 let was='';
@@ -675,8 +682,8 @@ const $=i=>document.getElementById(i),E=v=>String(v).replace(/[&<>"']/g,c=>'&#'+
 const M=typeof MAPS==='undefined'?[]:MAPS,G=typeof DUNGEONS==='undefined'?[]:DUNGEONS,X=typeof DIGIMON==='undefined'?[]:DIGIMON;
 const sl=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const dex=new Map(X.map(d=>[d.n,d.id])),mm=new Map(),gm=new Map();
-for(const m of M){m.id=sl(m.n);mm.set(m.id,m);m.q=[m.n,...(m.m||[]).flatMap(x=>[x[0],...x[7]]),...(m.r||[]).map(x=>x[0])].join(' ').toLowerCase()}
-for(const d of G){d.id=sl(d.n);gm.set(d.id,d);d.q=[d.n,d.k||'',...(d.b||[]).map(b=>b[0]),...(d.x||[]).flatMap(x=>[x[0],...x[1]])].join(' ').toLowerCase();
+for(const m of M){m.tq=[...(m.m||[]).flatMap(x=>[thN(x[0]),...x[7].map(thE)]),...(m.r||[]).map(x=>thN(x[0]))].map(thS).join('|');m.id=sl(m.n);mm.set(m.id,m);m.q=[m.n,...(m.m||[]).flatMap(x=>[x[0],...x[7]]),...(m.r||[]).map(x=>x[0])].join(' ').toLowerCase()}
+for(const d of G){d.tq=(d.b||[]).flatMap(b=>[b[0],b[0].split(' · ')[0]]).map(n=>thS(thN(n))).join('|');d.id=sl(d.n);gm.set(d.id,d);d.q=[d.n,d.k||'',...(d.b||[]).map(b=>b[0]),...(d.x||[]).flatMap(x=>[x[0],...x[1]])].join(' ').toLowerCase();
   const h=(d.st||[]).filter(r=>r[1]!=='Tank').flatMap(r=>r[2]).filter(v=>v.startsWith('HP')).map(v=>parseFloat(v.slice(3)));d.h=h.length?Math.max(...h):null}
 const lk=(n,t)=>dex.has(n)?`<a href="#dex-${dex.get(n)}">${E(t||n)}</a>`:E(t||n);
 const chip=(p,o)=>`<a href="#${p}-${o.id}">${E(o.n)}</a>`;
@@ -699,9 +706,9 @@ const grow=d=>`<a class="ig" href="#dungeons-${d.id}" style="--el:#b79bff"><i da
 // รวมมอนสเตอร์ชื่อเดียวกันจากทุกแผนที่
 const MO=[...M.flatMap(m=>[...(m.m||[]).map(x=>[x,m,0]),...(m.r||[]).map(x=>[x,m,1])]).reduce((a,[x,m,ra])=>{let o=a.get(x[0]);if(!o)a.set(x[0],o={n:x[0],a:new Set(),e:new Set(),at:new Map(),lo:null,hi:null,s:0,g:new Set(),r:0});if(x[1])o.a.add(x[1]);if(x[2])o.e.add(x[2]);
   const p=o.at.get(m)||{};if(ra){o.r=1;p.r=1}else{p.m=1;if(x[4]!=null){o.lo=Math.min(o.lo??1e18,x[4]);o.hi=Math.max(o.hi??0,x[5]||x[4])}if(x[6])o.s=1;for(const e of x[7])o.g.add(e)}o.at.set(m,p);return a},new Map()).values()].sort((a,b)=>a.n.localeCompare(b.n,'en'));
-for(const o of MO)o.q=[o.n,...[...o.at.keys()].map(m=>m.n),...o.g].join(' ').toLowerCase();
+for(const o of MO)o.tq=[thQ(o.n),...[...o.g].map(e=>thS(thE(e)))].join('|'),o.q=[o.n,...[...o.at.keys()].map(m=>m.n),...o.g].join(' ').toLowerCase();
 const mplace=([m,p])=>chip('maps',m)+(p.r?(p.m?' (มีเรดด้วย)':' (เรด)'):'');
-const orow=o=>{const e=[...o.e][0],pl=[...o.at];return `<div class="ig mo" style="--el:${EK[e]||'#9aacc8'}"><i data-art="n:${E(o.n)}">${eic(e)||li('paw')}</i><span><b>${lk(o.n)}</b><em>${E([[...o.a].join('/'),[...o.e].join('/')].filter(Boolean).join(' · '))}</em>${o.lo!=null?`<small>HP ${N(o.lo)}${o.hi>o.lo?'–'+N(o.hi):''}</small>`:''}<small>พบที่ ${pl.slice(0,3).map(mplace).join(', ')}</small>${pl.length>3?`<details><summary>อีก ${pl.length-3} แผนที่</summary><ul>${pl.slice(3).map(x=>`<li>${mplace(x)}</li>`).join('')}</ul></details>`:''}${o.r||o.s||o.g.size?`<span class="els">${o.r?'<span class="ty h">เรด</span>':''}${o.s?'<span class="ty s">Seal</span>':''}${[...o.g].map(x=>`<span class="ty">${ia(x)}</span>`).join('')}</span>`:''}</span></div>`};
+const orow=o=>{const e=[...o.e][0],pl=[...o.at];return `<div class="ig mo" style="--el:${EK[e]||'#9aacc8'}"><i data-art="n:${E(o.n)}">${eic(e)||li('paw')}</i><span><b>${lk(o.n)}</b>${thT(o.n)}<em>${E([[...o.a].join('/'),[...o.e].join('/')].filter(Boolean).join(' · '))}</em>${o.lo!=null?`<small>HP ${N(o.lo)}${o.hi>o.lo?'–'+N(o.hi):''}</small>`:''}<small>พบที่ ${pl.slice(0,3).map(mplace).join(', ')}</small>${pl.length>3?`<details><summary>อีก ${pl.length-3} แผนที่</summary><ul>${pl.slice(3).map(x=>`<li>${mplace(x)}</li>`).join('')}</ul></details>`:''}${o.r||o.s||o.g.size?`<span class="els">${o.r?'<span class="ty h">เรด</span>':''}${o.s?'<span class="ty s">Seal</span>':''}${[...o.g].map(x=>`<span class="ty">${ia(x)}</span>`).join('')}</span>`:''}</span></div>`};
 const save=()=>{try{sessionStorage.setItem('dmw-world',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch(e){}};
 const none='ไม่พบที่ตรงกัน ลองเปลี่ยนคำค้น',fail='โหลดข้อมูลไม่สำเร็จ ลองเปิดหน้าใหม่อีกครั้ง';
 const empty='<div class="em"><b>ไม่พบที่ตรงกับเงื่อนไขนี้</b><span>ลองลดตัวกรองหรือเปลี่ยนคำค้น</span><br><button type="button" data-clear>ล้างทั้งหมด</button></div>';
@@ -709,13 +716,13 @@ const empty='<div class="em"><b>ไม่พบที่ตรงกับเง
 const FL={mf:['mq',{mg:'ภูมิภาค',ms:''}],of:['oq',{os:'',oa:'',oe:'ธาตุ'}],gf:['gq',{gg:'กลุ่ม'}],qf:['qq',{qt:'',qg:'',qm:'แผนที่'}],kf:['kq',{kc:'หมวด',ks:'บัฟ'}],tf:['tq',{tc:'หมวด',ts:'บัฟ'}]};
 const sync=f=>{const w=$(f).parentNode,act=Object.entries(FL[f][1]).filter(([i])=>$(i).value);for(const c of w.querySelectorAll('.ch'))for(const b of c.children)b.setAttribute('aria-pressed',b.dataset.v===$(c.dataset.s).value);
   w.querySelector('.ft2').textContent=act.length?`ตัวกรอง (${act.length})`:'ตัวกรอง';w.querySelector('.ac').innerHTML=act.map(([i,t])=>{const x=(t?t+': ':'')+$(i).selectedOptions[0].text;return `<button type="button" data-x="${i}" aria-label="เอาตัวกรอง ${E(x)} ออก">${E(x)} ✕</button>`}).join('')};
-const dm=()=>{const q=$('mq').value.trim().toLowerCase(),s=$('ms').value,l=M.filter(m=>(!q||m.q.includes(q))&&(!$('mg').value||m.g===$('mg').value)&&(!s||(s==='r'?m.r:(m.m||[]).some(x=>x[6]))));
+const dm=()=>{const q=$('mq').value.trim().toLowerCase(),s=$('ms').value,l=M.filter(m=>(!q||m.q.includes(q)||thHit(q,m.tq))&&(!$('mg').value||m.g===$('mg').value)&&(!s||(s==='r'?m.r:(m.m||[]).some(x=>x[6]))));
   $('mn').textContent=!M.length?fail:`พบ ${l.length} จาก ${M.length} แผนที่`;$('mr').innerHTML=l.length?cgr(l,m=>m.g,mrow):M.length?empty:'';sync('mf');save()};
 let olim=60;
-const dmo=()=>{const q=$('oq').value.trim().toLowerCase(),s=$('os').value,a=$('oa').value,e=$('oe').value,k=$('oo').value,l=MO.filter(o=>(!q||o.q.includes(q))&&(!s||(s==='r'?o.r:s==='s'?o.s:o.g.size))&&(!a||o.a.has(a))&&(!e||o.e.has(e)));
+const dmo=()=>{const q=$('oq').value.trim().toLowerCase(),s=$('os').value,a=$('oa').value,e=$('oe').value,k=$('oo').value,l=MO.filter(o=>(!q||o.q.includes(q)||thHit(q,o.tq))&&(!s||(s==='r'?o.r:s==='s'?o.s:o.g.size))&&(!a||o.a.has(a))&&(!e||o.e.has(e)));
   if(k)l.sort((x,y)=>(x.lo==null)-(y.lo==null)||(k==='l'?x.lo-y.lo:y.hi-x.hi));
   $('on').textContent=!MO.length?fail:`พบ ${l.length} จาก ${MO.length} ตัว`;$('or').className=l.length?'gd':'';$('or').innerHTML=l.length?l.slice(0,olim).map(orow).join(''):MO.length?empty:'';$('ob').hidden=l.length<=olim;$('ob').textContent=`แสดงเพิ่ม (เหลืออีก ${l.length-olim} ตัว)`;sync('of');save()};
-const dg=()=>{const q=$('gq').value.trim().toLowerCase(),g=$('gg').value,l=G.filter(d=>(!q||d.q.includes(q))&&(!g||d.g.includes(g)));
+const dg=()=>{const q=$('gq').value.trim().toLowerCase(),g=$('gg').value,l=G.filter(d=>(!q||d.q.includes(q)||thHit(q,d.tq))&&(!g||d.g.includes(g)));
   $('gn').textContent=!G.length?fail:`พบ ${l.length} จาก ${G.length} ดันเจี้ยน`;
   if(!l.length)$('gr').innerHTML=G.length?empty:'';
   else if($('gs').value){const v=d=>d.h==null?1e9:d.h<10?d.h*1000:d.h;l.sort((a,b)=>v(a)-v(b));$('gr').innerHTML=`<div class="gd">${l.map(grow).join('')}</div>`}else $('gr').innerHTML=cgr(l,d=>g||d.g[0],grow);sync('gf');save()};
@@ -735,8 +742,8 @@ const mdet=m=>{
   (m.t?pan('ควรรู้','star',ul(m.t),1):'')+
   (m.con?pan('ไปต่อได้ที่','link',links(m.con.map(c=>chip('maps',mapOf(c)))),!dn.length):'')+
   (dn.length?pan('ดันเจี้ยนที่เกี่ยวข้อง','gate',links(dn.map(d=>chip('dungeons',d))),!m.con):'')+
-  qPan(m)+(m.r?pan('เรด','sword',T(['บอส','Attribute · ธาตุ','เลเวล','HP'],m.r.map(r=>[mi(r[0])+lk(r[0]),ae(r[1],r[2]),E(r[3]||''),r[4]?N(r[4]):''])),1):'')+
-  (m.m?pan('มอนสเตอร์','paw',T(['ชื่อ','Attribute · ธาตุ','HP','Seal','ไข่ที่ดรอป'],m.m.map(x=>[mi(x[0])+lk(x[0])+(x[3]?` <span class="note">Lv ${E(x[3])}</span>`:''),ae(x[1],x[2]),x[4]?N(x[4])+(x[5]>x[4]?'–'+N(x[5]):''):'',x[6]?'<span class="ty s">ดรอป</span>':'',x[7].map(e=>ii(e)+ia(e)).join(', ')]))+'<p class="note gap">HP เป็นช่วงจากตัวธรรมดาถึงตัวหัวหน้า</p>',1):'')+
+  qPan(m)+(m.r?pan('เรด','sword',T(['บอส','Attribute · ธาตุ','เลเวล','HP'],m.r.map(r=>[mi(r[0])+lk(r[0])+thT(r[0]),ae(r[1],r[2]),E(r[3]||''),r[4]?N(r[4]):''])),1):'')+
+  (m.m?pan('มอนสเตอร์','paw',T(['ชื่อ','Attribute · ธาตุ','HP','Seal','ไข่ที่ดรอป'],m.m.map(x=>[mi(x[0])+lk(x[0])+(x[3]?` <span class="note">Lv ${E(x[3])}</span>`:'')+thT(x[0]),ae(x[1],x[2]),x[4]?N(x[4])+(x[5]>x[4]?'–'+N(x[5]):''):'',x[6]?'<span class="ty s">ดรอป</span>':'',x[7].map(e=>ii(e)+ia(e)+thX(e)).join(', ')]))+'<p class="note gap">HP เป็นช่วงจากตัวธรรมดาถึงตัวหัวหน้า</p>',1):'')+
   (here.length?pan('ดิจิมอนที่หน้าข้อมูลระบุว่าพบที่นี่','egg',`<p class="ics">${here.map(d=>`<span>${yi(d.n)}${lk(d.n)}</span>`).join('')}</p>`,1):'')+
   (!m.m&&!m.r&&!here.length?'<p class="note">วิกิไม่มีรายชื่อมอนสเตอร์ของแผนที่นี้</p>':'')+src(m)};
 const gdet=d=>ihead(d.n,'gate','#b79bff',[...d.g,...(d.h?['HP แนะนำ '+hpr(d)]:[])],`<b>ตั๋ว:</b> ${d.k?ii(d.k.replace(/ \(เฉพาะ.*/,''))+ia(d.k.replace(/ \(เฉพาะ.*/,''),d.k):d.kt?E(d.kt):'ไม่ใช้'}`,['dungeons','ดันเจี้ยน','ดันเจี้ยนทั้งหมด'],'p:dungeons-'+d.id)+`<section class="pn w plc" data-place="dungeons-${d.id}" hidden></section>`+pan('วิธีเข้าและกติกา','tick',ul(d.t),1)+qPan(d)+
@@ -829,13 +836,13 @@ const KI={gem:'#6fd8ff',tick:'#ffc629',egg:'#ffe9a8',gear:'#b9c9de',seal:'#ff9f6
 const kind=o=>o.e.length?'gear':/\begg\b|digi-?egg/i.test(o.n)||o.g.length?'egg':/^chipset|chip\b/i.test(o.n)?'chip':/\bseal\b/i.test(o.n)?'seal':o.t||/ticket|entry|pass\b/i.test(o.n)?'tick':/box|chest|pack/i.test(o.n)?'box':o.u.length||o.c.length?'gem':o.q.length?'scroll':'box';
 const li=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${k}"/></svg>`;
 const kinds=o=>[...o.k].map(k=>KN[k]).filter(Boolean);
-const irow=o=>{const k=kind(o);return `<a class="ig" href="#items-i-${o.id}" style="--el:${KI[k]}"><i data-art="i:${o.id}">${li(k)}</i><span><b>${E(o.n)}</b><em>${o.i?E(o.i[1]):kinds(o).join(' · ')}</em><small>${o.i?E(o.i[2]):o.d.length?'ได้จาก '+some([...new Set(o.d.map(d=>d[0].n))],3):o.g.length?'ดรอปที่ '+some([...new Set(o.g.map(g=>g[0].n))],3):o.c.length?'จาก '+E([...new Set(o.c.map(c=>c[1]))].join(', ')):o.u.length?'ใช้ทำ '+some([...new Set(o.u.map(c=>c[0]))],2):o.e.length?E(o.e[0][3]):''}</small></span></a>`};
+const irow=o=>{const k=kind(o);return `<a class="ig" href="#items-i-${o.id}" style="--el:${KI[k]}"><i data-art="i:${o.id}">${li(k)}</i><span><b>${E(o.n)}</b>${thX(o.n)}<em>${o.i?E(o.i[1]):kinds(o).join(' · ')}</em><small>${o.i?E(o.i[2]):o.d.length?'ได้จาก '+some([...new Set(o.d.map(d=>d[0].n))],3):o.g.length?'ดรอปที่ '+some([...new Set(o.g.map(g=>g[0].n))],3):o.c.length?'จาก '+E([...new Set(o.c.map(c=>c[1]))].join(', ')):o.u.length?'ใช้ทำ '+some([...new Set(o.u.map(c=>c[0]))],2):o.e.length?E(o.e[0][3]):''}</small></span></a>`};
 const IKC=[['i','star','ใช้บ่อย'],['','grid','ทั้งหมด'],['c','ham','คราฟต์/แลก'],['u','gem','วัตถุดิบ'],['d','gate','ดันเจี้ยน'],['q','scroll','รางวัลเควสต์'],['e','gear','อุปกรณ์'],['g','egg','ไข่ดรอป']];
 $('ikc').innerHTML=IKC.map(c=>`<button type="button" data-v="${c[0]}" style="--el:#8fdcff">${li(c[1])}${c[2]}</button>`).join('');
 $('iqk').innerHTML=[['items-seals','seal','Seal',SE.length+' รายการ'],['items-equipment','gear','อุปกรณ์',EQ.length+' รายการ'],['items-keyring','ham','Spiral KeyRing','ตารางคราฟต์ Lv.1–10'],['items-augment','chip','Augment','ค่าหลัก ค่ารอง และโบนัสเซ็ต'],['items-attributes','sword','ฟาร์ม Attribute',AF.length+' จุดฟาร์ม'],['items-npcs','npc','NPC คราฟต์/แลกของ',npcs.length+' ตัว'],['chipsets','chip','ชิปเซ็ต','ค่าสูงสุดแต่ละระดับ']].map(c=>`<a href="#${c[0]}">${li(c[1])}<b>${c[2]}</b><small>${c[3]}</small></a>`).join('');
 const di=()=>{const q=$('iq').value.trim().toLowerCase(),k=$('ik').value,n=$('in').value;
   // มีคำค้นหรือเลือก NPC แล้ว ให้ค้นจากทุกไอเทมแทนเฉพาะของใช้บ่อย
-  const kk=k==='i'&&(q||n)?'':k,l=IL.filter(o=>(!q||o.n.toLowerCase().includes(q))&&(!kk||o.k.has(kk))&&(!n||o.c.some(c=>c[1]===n)));
+  const kk=k==='i'&&(q||n)?'':k,l=IL.filter(o=>(!q||o.n.toLowerCase().includes(q)||thHit(q,thS(thE(o.n))))&&(!kk||o.k.has(kk))&&(!n||o.c.some(c=>c[1]===n)));
   $('itn').textContent=!IL.length?fail:l.length?`พบ ${l.length} จาก ${IL.length} ไอเทม`:`พบ 0 จาก ${IL.length} ไอเทม`;
   for(const b of $('ikc').children)b.setAttribute('aria-pressed',b.dataset.v===kk);
   const act=[...(kk?[['ik',IKC.find(c=>c[0]===kk)[2]]]:[]),...(n?[['in','NPC: '+n]]:[])];$('itt').textContent=act.length?`ตัวกรอง (${act.length})`:'ตัวกรอง';
@@ -858,7 +865,7 @@ const idet=o=>{const k=kind(o);
   const d=[...new Map(o.d.map(x=>[x[0].id+x[1],x])).values()],g=[...new Map(o.g.map(x=>[x[0].id+x[1],x])).values()];
   const lone=!o.i&&!o.e.length&&!o.c.length&&!d.length&&!g.length&&!o.q.length;
   const rel=[...(/chipset/i.test(o.n)?['<a href="#chipsets">ดูค่าของชิปเซ็ตแต่ละระดับ</a>']:[]),...(/Skill Memory C|Memory Chip/.test(o.n)||/^skill-memory-c/.test(o.id)?['<a href="#memory">ดู Memory Skill ทั้งหมด</a>']:[])];
-  return ihead(o.n,k,KI[k],[...(o.i?[o.i[1]]:[]),...kinds(o)],o.i?E(o.i[2]):'',undefined,'i:'+o.id)+
+  return ihead(o.n,k,KI[k],[...(o.i?[o.i[1]]:[]),...kinds(o)],[E(thE(o.n)),o.i?E(o.i[2]):''].filter(Boolean).join(' · '),undefined,'i:'+o.id)+
   (o.i&&o.i[3]?pan('หาได้จาก','star',`<p>${E(o.i[3])}</p>`,1):'')+
   (o.t?pan('ใช้เข้าดันเจี้ยน','gate',`<p>${o.t.map(g=>pl(g.n)).join(', ')}</p>`,1):'')+
   (rel.length?`<p class="lk w">${rel.join('')}</p>`:'')+
@@ -926,7 +933,7 @@ try{const s=JSON.parse(sessionStorage.getItem('dmw-decks')||'{}');for(const i of
 const kmax=(d,k)=>Math.max(0,...d.e.filter(e=>e[0]===k).map(e=>+e[1]));
 const KC={'ตีปกติ':['sword','#ff8a5c'],'สกิล':['star','#b79bff'],'แทงก์':['gear','#6fd8ff'],'ทั่วไป':['grid','#8fc4ff']};
 const dk=()=>{const q=$('kq').value.trim().toLowerCase(),c=$('kc').value,s=$('ks').value;
-  let l=DK.filter(d=>(!c||d.c===c)&&(!q||d.n.toLowerCase().includes(q)||d.m.some(m=>m.some(x=>x.toLowerCase().includes(q)))));
+  let l=DK.filter(d=>(!c||d.c===c)&&(!q||d.n.toLowerCase().includes(q)||d.m.some(m=>m.some(x=>x.toLowerCase().includes(q)||thHit(q,thQ(x))))));
   if(s)l=l.filter(d=>kmax(d,s)).sort((a,b)=>kmax(b,s)-kmax(a,s));
   $('kn').textContent=!DK.length?fail:l.length?`พบ ${l.length} จาก ${DK.length} Deck`:`พบ 0 จาก ${DK.length} Deck`;
   $('kr').className=l.length?'gd':'';$('kr').innerHTML=l.length?l.map(d=>`<a class="ig" href="#decks-${sl(d.n)}" style="--el:${KC[d.c][1]}"><i>${li(KC[d.c][0])}</i><span><b>${E(d.n)}</b><em>${d.c} · ใช้ ${d.m.length} ตัว</em><span class="dkr" aria-hidden="true">${d.m.slice(0,6).map(kic).join('')}${d.m.length>6?`<small>+${d.m.length-6}</small>`:''}</span><span class="els">${d.e.map(e=>`<span class="ty">${E(kv(e))}${e[2]?' (มีโอกาส)':''}</span>`).join('')}</span></span></a>`).join(''):DK.length?empty:'';sync('kf');
@@ -1053,14 +1060,14 @@ $('wd').addEventListener('input',e=>{if(e.target.id==='gqi')$('gqr').innerHTML=g
 let was='';const y={};
 // ---- ส่วนหัว ค้นหารวม และหน้าแรก (อ่านข้อมูลจากไฟล์ *-data.js เท่านั้น)
 const FIND={
-Digimon:X.map(d=>[d.n,'#dex-'+d.id,'ดิจิมอน']),
-Item:IL.map(o=>[o.n,'#items-i-'+o.id,'ไอเทม']),
+Digimon:X.map(d=>[d.n,'#dex-'+d.id,'ดิจิมอน',d.tq]),
+Item:IL.map(o=>[o.n,'#items-i-'+o.id,'ไอเทม',thS(thE(o.n))]),
 Map:[...M.map(m=>[m.n,'#maps-'+m.id,'แผนที่']),...G.map(d=>[d.n,'#dungeons-'+d.id,'ดันเจี้ยน'])],
 Quest:QL.map(q=>[q.n,'#quests','เควสต์']),
-Other:[...MO.filter(o=>!dex.has(o.n)).map(o=>[o.n,'#monsters','มอนสเตอร์']),...DK.map(d=>[d.n,'#decks-'+sl(d.n),'Deck']),...TL.map(t=>[t[0],'#titles','ฉายา']),...GU.map(g=>[g.t,'#guides-'+g.id,'ไกด์']),...GL.map(u=>['วิธีปลด '+u[0],'#guides-unlock-'+sl(u[0]),'ไกด์']),['Spiral KeyRing: ตารางคราฟต์','#items-keyring','อุปกรณ์'],['Augment','#items-augment','อุปกรณ์'],['XAI Device','#items-equipment','อุปกรณ์'],['Attribute Refinement','#items-attributes','อุปกรณ์'],...UPK.filter(n=>!/^(XAI|Attribute|Stadium|Royal|Jesmon|Omegamon)/.test(n)).map(n=>[n,'#updates','อัปเดตเกม'])]};
+Other:[...MO.filter(o=>!dex.has(o.n)).map(o=>[o.n,'#monsters','มอนสเตอร์',o.tq]),...DK.map(d=>[d.n,'#decks-'+sl(d.n),'Deck']),...TL.map(t=>[t[0],'#titles','ฉายา']),...GU.map(g=>[g.t,'#guides-'+g.id,'ไกด์']),...GL.map(u=>['วิธีปลด '+u[0],'#guides-unlock-'+sl(u[0]),'ไกด์']),['Spiral KeyRing: ตารางคราฟต์','#items-keyring','อุปกรณ์'],['Augment','#items-augment','อุปกรณ์'],['XAI Device','#items-equipment','อุปกรณ์'],['Attribute Refinement','#items-attributes','อุปกรณ์'],...UPK.filter(n=>!/^(XAI|Attribute|Stadium|Royal|Jesmon|Omegamon)/.test(n)).map(n=>[n,'#updates','อัปเดตเกม'])]};
 // ชื่อที่ขึ้นต้นตรงกับคำค้นมาก่อน แล้วเรียงตามความสั้น
-const seek=(q,k,n)=>{q=q.trim().toLowerCase();if(!q)return [];return (k?FIND[k]:Object.values(FIND).flat()).filter(r=>r[0].toLowerCase().includes(q)).sort((a,b)=>b[0].toLowerCase().startsWith(q)-a[0].toLowerCase().startsWith(q)||a[0].length-b[0].length).slice(0,n)};
-const hits=l=>l.map(r=>`<a class="sl" href="${r[1]}"${['#quests','#titles','#monsters'].includes(r[1])?` data-n="${E(r[0])}"`:''}><span>${E(r[0])}</span><small>${r[2]}</small></a>`).join('');
+const sw=(r,q)=>r[0].toLowerCase().startsWith(q)||!!r[3]&&/[ก-๙]/.test(q)&&r[3].startsWith(thS(q)),seek=(q,k,n)=>{q=q.trim().toLowerCase();if(!q)return [];return (k?FIND[k]:Object.values(FIND).flat()).filter(r=>r[0].toLowerCase().includes(q)||thHit(q,r[3])).sort((a,b)=>sw(b,q)-sw(a,q)||a[0].length-b[0].length).slice(0,n)};
+const hits=l=>l.map(r=>`<a class="sl" href="${r[1]}"${['#quests','#titles','#monsters'].includes(r[1])?` data-n="${E(r[0])}"`:''}><span>${E(r[0])}${r[3]?thT(r[0])||thX(r[0]):''}</span><small>${r[2]}</small></a>`).join('');
 // เควสต์และฉายาไม่มีหน้าของตัวเอง จึงเปิดรายชื่อพร้อมใส่คำค้นให้
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;
   if(a.hash==='#quests'){for(const i of qids)$(i).value='';$('qq').value=a.dataset.n;qlim=60;dq();y.quests=0}else if(a.hash==='#monsters'){for(const i of ['os','oa','oe'])$(i).value='';$('oq').value=a.dataset.n;DR.of();y.monsters=0}else{for(const i of tids)$(i).value='';$('tq').value=a.dataset.n;dt();y.titles=0}});
@@ -1071,7 +1078,7 @@ const gshow=box('gsf','gsi','gsr',()=>'',10);
 $('gsi').addEventListener('focus',gshow);
 let tab='Digimon';const qshow=box('hsf','hsi','hr',()=>tab,5);
 const EXS={Digimon:['Agumon','MetalGreymon','Alphamon'],Item:['Seal Opener','Accelerator','Digicore'],Map:['DATS Center','Odaiba','Silver Lake'],Quest:['Burning Love','Kurata','File Island']};
-const PH={Digimon:'พิมพ์ชื่อดิจิมอน',Item:'พิมพ์ชื่อไอเทม',Map:'พิมพ์ชื่อแผนที่หรือดันเจี้ยน',Quest:'พิมพ์ชื่อเควสต์'};
+const PH={Digimon:'พิมพ์ชื่อดิจิมอน ไทยหรืออังกฤษ',Item:'พิมพ์ชื่อไอเทม',Map:'พิมพ์ชื่อแผนที่หรือดันเจี้ยน',Quest:'พิมพ์ชื่อเควสต์'};
 const settab=t=>{tab=t;for(const b of $('htb').children)b.setAttribute('aria-pressed',b.dataset.t===t);$('hsi').placeholder=PH[t];$('hex').innerHTML=EXS[t].filter(x=>seek(x,t,1).length).map(x=>`<button type="button">${E(x)}</button>`).join('');qshow()};
 $('htb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)settab(b.dataset.t)});
 $('hex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('hsi').value=b.textContent;qshow()}});settab(tab);
