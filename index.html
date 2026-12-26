@@ -350,6 +350,7 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 @media(max-width:1000px){#dd .st2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#dd .st{grid-template-columns:150px minmax(0,1fr) 62px}.nu #wd dl>div{grid-template-columns:104px minmax(0,1fr)}.ml li{grid-template-columns:minmax(0,1fr);gap:2px}.pn h2{flex-wrap:wrap}.qk{gap:10px}}
 @media(pointer:coarse){.fdg a,.cat a{min-height:44px}.evt b a,.hh a{display:inline-block;padding:8px 0}}
+.pn ol.fw{margin:0;padding-left:1.5em;display:grid;gap:8px}.pn ol.fw li{padding-left:.25em}
 </style>
 </head>
 <body>
@@ -951,7 +952,7 @@ $('qb').addEventListener('click',()=>{qlim+=60;dq()});
 $('wd').addEventListener('click',e=>{const b=e.target.closest('.jump');if(b)$('ch-'+b.dataset.s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 // ---- ไอเทม
 const def=(f)=>{try{return f()}catch(e){return []}};
-const CR=def(()=>CRAFTS),EQ=def(()=>EQUIP),EC=def(()=>EQCMP),SE=def(()=>SEALS),AF=def(()=>ATTRFARM),II=def(()=>ITEMINFO),IN=typeof ITEMNPC==='undefined'?{}:ITEMNPC;
+const CR=def(()=>CRAFTS),EQ=def(()=>EQUIP),EC=def(()=>EQCMP),SE=def(()=>SEALS),AF=def(()=>ATTRFARM),II=def(()=>ITEMINFO),IN=typeof ITEMNPC==='undefined'?{}:ITEMNPC,BX=def(()=>BOXES),FW=def(()=>FREEWAY),fway=o=>FW.find(f=>f.ids.includes(o.id));
 const IT=new Map(),ikey=n=>{const k=sl(n.replace(/['’]/g,'').replace(/Memory Skill (Capsule|Cube)/,'Skill Memory $1').replace(/ Random 4 slots.*/,'').replace(/Lv\.?\s*(\d)/g,'Lv $1').replace(/Metallic Beast/g,'Metalic Beast'));return k.startsWith('sealed-')&&k.includes('of-four-holy-beasts')?k.slice(7):/^(ring-of-the-marine-dragon|necklace-of-the-wooden-puppet|earring-of-the-metalic-beast|bracelet-of-the-cruel-clown)-ta$/.test(k)?k+'nk':k};
 const item=n=>{const k=ikey(n);if(!k)return null;let o=IT.get(k);if(!o){o={id:k,n:n.replace(/\s+/g,' ').trim(),k:new Set(),c:[],u:[],d:[],q:[],e:[],g:[]};IT.set(k,o)}return o};
 const put=(n,k,v,f)=>{const o=item(n);if(o){o.k.add(k);if(f)o[f].push(v)}};
@@ -961,6 +962,7 @@ const amt=s=>{const m=s.match(/^([\d.,~\-–\s]+)×/);return m?m[1].trim():''};
 for(const i of II){const o=item(i[0]);o.k.add('i');o.i=i}
 for(const c of CR){put(c[0],'c',c,'c');for(const m of c[3])put(m[0],'u',c,'u')}
 for(const e of EQ)put(e[0],'e',e,'e');
+for(const b of BX){const o=item(b[0]);o.k.add('x');o.x=b;for(const m of b[5]){const p=item(m[0]);p.k.add('b');(p.b||=[]).push([b,m[1],m[2]])}}
 for(const g of G){for(const x of g.x||[])for(const t of x[1]){const o=item(strip(t));if(o){o.k.add('d');o.d.push([g,x[0],amt(t),t.includes('ไม่การันตี')])}}
   if(g.k){const o=item(g.k.replace(/ \(เฉพาะ.*/,''));if(o){o.k.add('t');o.t=(o.t||[]).concat(g)}}}
 for(const q of QL)for(const t of(q.d&&q.d.i)||[])put(strip(t),'q',`${q.n} (${q.m})`,'q');
@@ -972,19 +974,19 @@ const ia=(n,t)=>{const o=IT.get(ikey(n));return o?`<a href="#items-i-${o.id}">${
 const npcs=Object.keys(IN);$('in').innerHTML='<option value="">ทั้งหมด</option>'+npcs.map(n=>`<option>${E(n)}</option>`).join('');
 const iids=['iq','ik','in'];let ilim=60;
 try{const s=JSON.parse(sessionStorage.getItem('dmw-items')||'{}');for(const i of iids)if(i in s){$(i).value=s[i];if($(i).selectedIndex===-1)$(i).selectedIndex=0}}catch(e){}
-const KN={c:'คราฟต์/แลก',u:'วัตถุดิบ',d:'ดันเจี้ยน',q:'รางวัลเควสต์',e:'อุปกรณ์',g:'ไข่',t:'ตั๋ว'};
+const KN={c:'คราฟต์/แลก',u:'วัตถุดิบ',d:'ดันเจี้ยน',q:'รางวัลเควสต์',e:'อุปกรณ์',g:'ไข่',t:'ตั๋ว',b:'สุ่มจากกล่อง',x:'กล่องสุ่ม'};
 // ประเภทไอเทมสำหรับเลือกไอคอนและสี ดูจากที่มาและชื่อ
 const KI={gem:'#6fd8ff',tick:'#ffc629',egg:'#ffe9a8',gear:'#b9c9de',seal:'#ff9f6b',chip:'#6fe0b0',scroll:'#d9b8ff',box:'#8fc4ff'};
-const kind=o=>o.e.length?'gear':/\begg\b|digi-?egg/i.test(o.n)||o.g.length?'egg':/^chipset|chip\b/i.test(o.n)?'chip':/\bseal\b/i.test(o.n)?'seal':o.t||/ticket|entry|pass\b/i.test(o.n)?'tick':/box|chest|pack/i.test(o.n)?'box':o.u.length||o.c.length?'gem':o.q.length?'scroll':'box';
+const kind=o=>o.e.length?'gear':/\begg\b|digi-?egg/i.test(o.n)||o.g.length?'egg':/^chipset|chip\b/i.test(o.n)?'chip':/\bseal\b/i.test(o.n)?'seal':o.t||/ticket|entry|pass\b/i.test(o.n)?'tick':/box|chest|pack/i.test(o.n)?'box':o.u.length||o.c.length||o.b?'gem':o.q.length?'scroll':'box';
 const li=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${k}"/></svg>`;
 const kinds=o=>[...o.k].map(k=>KN[k]).filter(Boolean);
-const irow=o=>{const k=kind(o);return `<a class="ig" href="#items-i-${o.id}" style="--el:${KI[k]}"><i data-art="i:${o.id}">${li(k)}</i><span><b>${E(o.n)}</b>${thX(o.n)}<em>${o.i?E(o.i[1]):kinds(o).join(' · ')}</em><small>${o.i?E(o.i[2]):o.d.length?'ได้จาก '+some([...new Set(o.d.map(d=>d[0].n))],3):o.g.length?'ดรอปที่ '+some([...new Set(o.g.map(g=>g[0].n))],3):o.c.length?'จาก '+E([...new Set(o.c.map(c=>c[1]))].join(', ')):o.u.length?'ใช้ทำ '+some([...new Set(o.u.map(c=>c[0]))],2):o.e.length?E(o.e[0][3]):''}</small></span></a>`};
+const irow=o=>{const k=kind(o);return `<a class="ig" href="#items-i-${o.id}" style="--el:${KI[k]}"><i data-art="i:${o.id}">${li(k)}</i><span><b>${E(o.n)}</b>${thX(o.n)}<em>${o.i?E(o.i[1]):kinds(o).join(' · ')}</em><small>${o.i?E(o.i[2]):o.d.length?'ได้จาก '+some([...new Set(o.d.map(d=>d[0].n))],3):o.g.length?'ดรอปที่ '+some([...new Set(o.g.map(g=>g[0].n))],3):o.c.length?'จาก '+E([...new Set(o.c.map(c=>c[1]))].join(', ')):o.u.length?'ใช้ทำ '+some([...new Set(o.u.map(c=>c[0]))],2):o.e.length?E(o.e[0][3]):fway(o)&&o.b?E(fway(o).sum):o.b?'สุ่มได้จาก '+E(o.b[0][0][0]):o.x?E(o.x[2]):''}</small></span></a>`};
 const IKC=[['i','star','ใช้บ่อย'],['','grid','ทั้งหมด'],['c','ham','คราฟต์/แลก'],['u','gem','วัตถุดิบ'],['d','gate','ดันเจี้ยน'],['q','scroll','รางวัลเควสต์'],['e','gear','อุปกรณ์'],['g','egg','ไข่ดรอป']];
 $('ikc').innerHTML=IKC.map(c=>`<button type="button" data-v="${c[0]}" style="--el:#8fdcff">${li(c[1])}${c[2]}</button>`).join('');
 $('iqk').innerHTML=[['items-seals','seal','Seal',SE.length+' รายการ'],['items-equipment','gear','อุปกรณ์',EQ.length+' รายการ'],['items-keyring','ham','Spiral KeyRing','ตารางคราฟต์ Lv.1–10'],['items-augment','chip','Augment','ค่าหลัก ค่ารอง และโบนัสเซ็ต'],['items-attributes','sword','ฟาร์ม Attribute',AF.length+' จุดฟาร์ม'],['items-npcs','npc','NPC คราฟต์/แลกของ',npcs.length+' ตัว'],['chipsets','chip','ชิปเซ็ต','ค่าสูงสุดแต่ละระดับ']].map(c=>`<a href="#${c[0]}">${li(c[1])}<b>${c[2]}</b><small>${c[3]}</small></a>`).join('');
-const di=()=>{const q=$('iq').value.trim().toLowerCase(),k=$('ik').value,n=$('in').value;
+const di=()=>{const q=$('iq').value.trim().toLowerCase(),k=$('ik').value,n=$('in').value,qs=sl(q);
   // มีคำค้นหรือเลือก NPC แล้ว ให้ค้นจากทุกไอเทมแทนเฉพาะของใช้บ่อย
-  const kk=k==='i'&&(q||n)?'':k,l=IL.filter(o=>(!q||o.n.toLowerCase().includes(q)||thHit(q,thS(thE(o.n))))&&(!kk||o.k.has(kk))&&(!n||o.c.some(c=>c[1]===n)));
+  const kk=k==='i'&&(q||n)?'':k,l=IL.filter(o=>(!q||o.n.toLowerCase().includes(q)||qs&&o.id.includes(qs)||thHit(q,thS(thE(o.n))))&&(!kk||o.k.has(kk))&&(!n||o.c.some(c=>c[1]===n)));
   $('itn').textContent=!IL.length?fail:l.length?`พบ ${l.length} จาก ${IL.length} ไอเทม`:`พบ 0 จาก ${IL.length} ไอเทม`;
   for(const b of $('ikc').children)b.setAttribute('aria-pressed',b.dataset.v===kk);
   const act=[...(kk?[['ik',IKC.find(c=>c[0]===kk)[2]]]:[]),...(n?[['in','NPC: '+n]]:[])];$('itt').textContent=act.length?`ตัวกรอง (${act.length})`:'ตัวกรอง';
@@ -1004,21 +1006,25 @@ const PC={g:'การเข้าและรางวัล',y:'คำแน�
 const sub=(t,k,body,art)=>ihead(t,k,undefined,undefined,undefined,undefined,art)+`<div class="pn w">${body.replace(/<(\/?)h3/g,'<$1h2')}</div>`;
 // จุดที่วิกิน่าจะเขียนผิด บอกไว้ใต้สูตร
 const recn=n=>[/^(Ring of the Marine Dragon|Earring of the Metalic Beast) \[/.test(n)?'วิกิเขียนชื่อ Ring กับ Earring ของ Fanglongmon’s Ultimate Ancient สลับกันในสูตรนี้ แต่ใช้ไอคอนตรงชนิด เว็บจึงใส่ชื่อตามไอคอน เช็กกับ Taichi ก่อนคราฟต์':'',n==='Ring of the Marine Dragon [TANK]'?'ค่าทำ 50T ตามวิกิ แต่สาย AA และ SK ใช้ 10T':''].filter(Boolean).map(x=>`<p class="note gap">${x}</p>`).join('');
+const bnote=b=>`<p class="note gap">โอกาสและค่าสแกนมาจากหน้าวิกิที่แก้ล่าสุด ${thd(b[4])} ค่าในเกมตอนนี้อาจเปลี่ยนแล้ว ดูที่กล่องในเกมก่อนซื้อ <a href="https://wiki.digitalmasters.world/wiki/index.php/${b[3]}" target="_blank" rel="noopener">ดูหน้าวิกิ</a></p>`;
 const idet=o=>{const k=kind(o);
   const d=[...new Map(o.d.map(x=>[x[0].id+x[1],x])).values()],g=[...new Map(o.g.map(x=>[x[0].id+x[1],x])).values()];
-  const lone=!o.i&&!o.e.length&&!o.c.length&&!d.length&&!g.length&&!o.q.length;
+  const lone=!o.b&&!o.x&&!o.i&&!o.e.length&&!o.c.length&&!d.length&&!g.length&&!o.q.length;
   const rel=[...(/chipset/i.test(o.n)?['<a href="#chipsets">ดูค่าของชิปเซ็ตแต่ละระดับ</a>']:[]),...(/Skill Memory C|Memory Chip/.test(o.n)||/^skill-memory-c/.test(o.id)?['<a href="#memory">ดู Memory Skill ทั้งหมด</a>']:[])];
   const G2=o.t||[],W=typeof ITEMWAY==='undefined'?null:own2(ITEMWAY,o.id),us=[...new Map(o.u.map(c=>[c[0]+c[1],c])).values()],mg=new Map();for(const x of g){if(!mg.has(x[1]))mg.set(x[1],[]);mg.get(x[1]).push(x[0])}
-  const how=[W&&W.ways.map(w=>w[0]+(/เก่า/.test(w[4])?' (ข้อมูลเก่า ยังไม่ยืนยัน)':'')).join(' หรือ '),o.i&&o.i[3],G2.length&&!W&&'รับตั๋วจากเควสต์หรือ NPC ดูด้านล่าง',g.length&&`มอนสเตอร์ ${mg.size} ชนิดดรอป`,o.c.length&&!W&&'คราฟต์หรือแลกกับ '+[...new Set(o.c.map(c=>c[1]))].join(', '),d.length&&`ของรางวัลดันเจี้ยน ${new Set(d.map(x=>x[0].id)).size} แห่ง`,o.q.length&&'รางวัลเควสต์',!o.i&&o.e.length&&o.e[0][4]].filter(Boolean);
-  const use=[o.i&&o.i[2],G2.length&&'เข้าดันเจี้ยน '+G2.map(x=>x.n).join(', '),us.length&&`เป็นวัตถุดิบของ ${us.length} รายการ`,/\begg\b/i.test(o.n)&&'ฟักเป็นดิจิมอน',!o.i&&o.e.length&&'สวมใส่เพื่อเพิ่มค่าสถานะ'].filter(Boolean);
+  const fr=fway(o),how=[fr&&fr.sum,W&&W.ways.map(w=>w[0]+(/เก่า/.test(w[4])?' (ข้อมูลเก่า ยังไม่ยืนยัน)':'')).join(' หรือ '),o.i&&o.i[3],G2.length&&!W&&'รับตั๋วจากเควสต์หรือ NPC ดูด้านล่าง',g.length&&`มอนสเตอร์ ${mg.size} ชนิดดรอป`,o.c.length&&!W&&'คราฟต์หรือแลกกับ '+[...new Set(o.c.map(c=>c[1]))].join(', '),d.length&&`ของรางวัลดันเจี้ยน ${new Set(d.map(x=>x[0].id)).size} แห่ง`,o.q.length&&'รางวัลเควสต์',o.b&&`สุ่มจากกล่อง ${o.b.map(b=>b[0][0]).join(', ')}`,o.x&&o.x[2],!o.i&&o.e.length&&o.e[0][4]].filter(Boolean);
+  const use=[o.i&&o.i[2],o.b&&o.b[0][2],o.x&&`สแกนเพื่อสุ่มรับ X-Antibody Factor 1 ชิ้น จาก ${o.x[5].length} แบบ ค่าสแกน ${o.x[1]}`,G2.length&&'เข้าดันเจี้ยน '+G2.map(x=>x.n).join(', '),us.length&&`เป็นวัตถุดิบของ ${us.length} รายการ`,/\begg\b/i.test(o.n)&&'ฟักเป็นดิจิมอน',!o.i&&o.e.length&&'สวมใส่เพื่อเพิ่มค่าสถานะ'].filter(Boolean);
   const rq=[...new Set(o.q)];
   return ihead(o.n,k,KI[k],[...(o.i?[o.i[1]]:[]),...kinds(o)],E(thE(o.n)),undefined,'i:'+o.id)
-  +pan('สรุป','star',DL([['คืออะไร',E(o.i?o.i[1]:o.e.length?CT[o.e[0][1]]||o.e[0][1]:kinds(o).join(', '))],['ใช้ทำอะไร',use.map(E).join('<br>')],['หาได้จาก',how.map(E).join('<br>')]]),1)
+  +pan('สรุป','star',DL([['คืออะไร',E(o.i?o.i[1]:o.e.length?CT[o.e[0][1]]||o.e[0][1]:o.b&&o.b[0][2]?'ไอเทมปลดร่าง':kinds(o).join(', '))],['ใช้ทำอะไร',use.map(E).join('<br>')],['หาได้จาก',how.map(E).join('<br>')]]),1)
+  +(fr?pan(`ปลด ${E(fr.n)} ฟรี ไม่ต้องสุ่มกล่อง`,'star',`<ol class="fw">${fr.steps.map(s=>`<li>${fm(s)}</li>`).join('')}</ol><p class="note gap">${E(fr.note)}</p><p class="note">จากไกด์ผู้เล่นใน Discord โดย ${E(fr.by)} ข้อมูล ณ ${thd(fr.u)} <a href="#guides-unlock-${sl(fr.n)}">ดูขั้นตอนเควสต์ในไกด์</a></p>`,1):'')
   +(W?pan('วิธีได้ที่พบในวิกิ','warn',T(['วิธี','ทำอย่างไร','แหล่งที่มา','สถานะ'],W.ways.map(w=>[`<b>${E(w[0])}</b>`,fm(w[1]),`${E(w[2])}<br><span class="note">แก้ล่าสุด ${thd(w[3])}</span>`,`<span class="ty ${/ใหม่/.test(w[4])?'s':'h'}">${E(w[4])}</span>`]))+`<p class="al y"><b>ข้อมูลไม่ตรงกัน</b> ${fm(W.note)}</p>`,1,'y'):'')
   +(G2.length?pan('ใช้เข้าดันเจี้ยน และวิธีรับตั๋ว','gate',G2.map(x=>{const tk=gsort(x).t,tf=tfarm(x.n);return `<h3>${pl(x.n)}</h3>${tk.length?ul(tk):''}${tf.length?`<p>แลกเพิ่ม: ${tf.map(r=>`${E(r[1])} ชิ้นต่อ 1 ใบ ฟาร์มที่ ${fm(r[2])}`).join('<br>')} <span class="ty s">คำแนะนำผู้เล่น</span></p>`:''}`}).join(''),1):'')
   +(mg.size?pan('มอนสเตอร์ที่ดรอป','paw',list([...mg],x=>`<li>${mi(x[0])}${mlk(x[0])} ที่ ${x[1].map(m=>pl(m.n)).join(', ')}</li>`)):'')
   +(d.length?pan('ได้จากดันเจี้ยน','gate',list(d,x=>`<li>${pl(x[0].n)}: ${E(x[1])}${x[2]&&x[2]!=='1'?` ได้ ${E(x[2])}`:''}${x[3]?' <span class="note">ไม่การันตี</span>':''}</li>`)):'')
   +(o.c.length?pan('คราฟต์หรือแลกกับ NPC','ham',T(['ได้รับ','NPC','ใช้','ค่าทำ','โอกาส'],o.c.map(c=>[c[6]+' ชิ้น',npc(c[1]),matl(c[3]),E(c[4]==='Free'?'ฟรี':c[4]),E(c[5])]))+recn(o.n),1):'')
+  +(o.b?pan('สุ่มได้จากกล่อง','box',T(['กล่อง','โอกาสต่อ 1 กล่อง','ค่าสแกน','ที่มาของกล่อง'],o.b.map(b=>[ii(b[0][0])+ia(b[0][0]),`<b>${b[1]}%</b>`,b[0][1],E(b[0][2])]))+bnote(o.b[0][0]),1):'')
+  +(o.x?pan('ของในกล่อง','box',T(['ของที่สุ่มได้','โอกาส'],o.x[5].map(m=>[ii(m[0])+ia(m[0]),`<b>${m[1]}%</b>`]))+bnote(o.x),1):'')
   +(rq.length?pan('รางวัลเควสต์','scroll',list(rq,x=>`<li>${E(x)}</li>`)):'')
   +pan('ข้อมูลอุปกรณ์','gear',o.e.map(eqd).join(''),1)
   +(us.length?pan('เป็นวัตถุดิบของ','gem',list(us,c=>`<li>${ii(c[0])}${ia(c[0])} <span class="note">ใช้ ${N(c[3].find(m=>ikey(m[0])===o.id)[1])} · ${E(c[1])}</span></li>`)):'')
