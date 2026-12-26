@@ -350,7 +350,7 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 @media(max-width:1000px){#dd .st2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#dd .st{grid-template-columns:150px minmax(0,1fr) 62px}.nu #wd dl>div{grid-template-columns:104px minmax(0,1fr)}.ml li{grid-template-columns:minmax(0,1fr);gap:2px}.pn h2{flex-wrap:wrap}.qk{gap:10px}}
 @media(pointer:coarse){.fdg a,.cat a{min-height:44px}.evt b a,.hh a{display:inline-block;padding:8px 0}}
-.pn ol.fw{margin:0;padding-left:1.5em;display:grid;gap:8px}.pn ol.fw li{padding-left:.25em}
+.pn ol.fw{margin:0;padding-left:1.5em;display:grid;gap:8px}.pn ol.fw li{padding-left:.25em}.pn details ol.fw{padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -1017,7 +1017,7 @@ const idet=o=>{const k=kind(o);
   const rq=[...new Set(o.q)];
   return ihead(o.n,k,KI[k],[...(o.i?[o.i[1]]:[]),...kinds(o)],E(thE(o.n)),undefined,'i:'+o.id)
   +pan('สรุป','star',DL([['คืออะไร',E(o.i?o.i[1]:o.e.length?CT[o.e[0][1]]||o.e[0][1]:o.b&&o.b[0][2]?'ไอเทมปลดร่าง':kinds(o).join(', '))],['ใช้ทำอะไร',use.map(E).join('<br>')],['หาได้จาก',how.map(E).join('<br>')]]),1)
-  +(fr?pan(`ปลด ${E(fr.n)} ฟรี ไม่ต้องสุ่มกล่อง`,'star',`<ol class="fw">${fr.steps.map(s=>`<li>${fm(s)}</li>`).join('')}</ol><p class="note gap">${E(fr.note)}</p><p class="note">จากไกด์ผู้เล่นใน Discord โดย ${E(fr.by)} ข้อมูล ณ ${thd(fr.u)} <a href="#guides-unlock-${sl(fr.n)}">ดูขั้นตอนเควสต์ในไกด์</a></p>`,1):'')
+  +(fr?pan(`ปลด ${E(fr.n)} ฟรี ไม่ต้องสุ่มกล่อง`,'star',`<ol class="fw">${fr.steps.map(s=>`<li>${fm(s)}</li>`).join('')}</ol><h3 class="gap">ของที่ต้องหา และหาจากไหน</h3>${T(['วัตถุดิบ','จำนวน','หาจากไหน'],fr.mats.map(m=>[ii(m[0])+ia(m[0]),`<b>${m[1]}</b>`,fm(m[2])]))}<details class="gap"><summary>ลำดับเควสต์ทั้ง ${fr.quests.length} ตัว</summary><ol class="fw">${fr.quests.map(q=>`<li>${E(q)}</li>`).join('')}</ol></details><p class="note gap">${E(fr.note)}</p><p class="note">${E(fr.src)} <a href="#guides-unlock-${sl(fr.n)}">ดูขั้นตอนเควสต์ในไกด์</a></p>`,1):'')
   +(W?pan('วิธีได้ที่พบในวิกิ','warn',T(['วิธี','ทำอย่างไร','แหล่งที่มา','สถานะ'],W.ways.map(w=>[`<b>${E(w[0])}</b>`,fm(w[1]),`${E(w[2])}<br><span class="note">แก้ล่าสุด ${thd(w[3])}</span>`,`<span class="ty ${/ใหม่/.test(w[4])?'s':'h'}">${E(w[4])}</span>`]))+`<p class="al y"><b>ข้อมูลไม่ตรงกัน</b> ${fm(W.note)}</p>`,1,'y'):'')
   +(G2.length?pan('ใช้เข้าดันเจี้ยน และวิธีรับตั๋ว','gate',G2.map(x=>{const tk=gsort(x).t,tf=tfarm(x.n);return `<h3>${pl(x.n)}</h3>${tk.length?ul(tk):''}${tf.length?`<p>แลกเพิ่ม: ${tf.map(r=>`${E(r[1])} ชิ้นต่อ 1 ใบ ฟาร์มที่ ${fm(r[2])}`).join('<br>')} <span class="ty s">คำแนะนำผู้เล่น</span></p>`:''}`}).join(''),1):'')
   +(mg.size?pan('มอนสเตอร์ที่ดรอป','paw',list([...mg],x=>`<li>${mi(x[0])}${mlk(x[0])} ที่ ${x[1].map(m=>pl(m.n)).join(', ')}</li>`)):'')
